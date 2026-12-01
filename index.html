@@ -754,7 +754,7 @@
                     </div>
                     <div class="flex items-center gap-5 relative z-10 text-center sm:text-left flex-col sm:flex-row">
                         <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-slate-900 border border-emerald-500/40 flex items-center justify-center p-2 shrink-0 shadow-lg overflow-hidden">
-                            <img src="loghi/oppo.png" alt="OPPO Logo" class="w-full h-full object-contain" onerror="this.parentElement.innerHTML='<i class=\'fa-solid fa-award text-3xl text-emerald-400\'></i>';">
+                            <img src="loghi/oppo.png" alt="OPPO Logo" class="w-full h-full object-contain" onerror="this.parentElement.innerHTML='<i class='fa-solid fa-award text-3xl text-emerald-400'></i>';">
                         </div>
                         <div class="space-y-1">
                             <span class="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-400 text-[10px] font-extrabold uppercase tracking-widest border border-emerald-500/30">Certificazione Ufficiale</span>
@@ -877,7 +877,7 @@
                                 <i class="fa-solid fa-file-pdf"></i>
                             </div>
                             <div>
-                                <h4 class="font-bold text-lg text-white" id="flyer-title">Volantino Novembre 2026 (Corrente)</h4>
+                                <h4 class="font-bold text-lg text-white" id="flyer-title">Volantino Corrente</h4>
                                 <p class="text-xs text-slate-400">Valido per tutto il mese in corso</p>
                             </div>
                         </div>
@@ -1081,7 +1081,7 @@
         </div>
     </div>
 
-    <!-- MODALE ADMIN / GESTORE PROTETTA -->
+    <!-- MODALE ADMIN / GESTORE SEMPLIFICATO E FILTRABILE -->
     <div id="admin-modal" class="fixed inset-0 z-50 hidden bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-2 sm:p-4 overflow-y-auto" onclick="if(event.target === this) closeAdminModal();">
         <div class="bg-slate-900 border border-cyan-500/40 w-full max-w-4xl max-h-[92vh] rounded-2xl p-6 shadow-2xl space-y-6 my-auto overflow-y-auto relative">
             
@@ -1091,35 +1091,70 @@
                         <i class="fa-solid fa-sliders"></i>
                     </div>
                     <div>
-                        <h3 class="font-bold text-lg text-white" id="admin-modal-title">Pannello Riservato Gestore (NewTecStore)</h3>
-                        <p class="text-xs text-slate-400">Gestisci, riordina e scarica il file JSON aggiornato per GitHub</p>
+                        <h3 class="font-bold text-lg text-white" id="admin-modal-title">Pannello Gestore Rapido (NewTecStore)</h3>
+                        <p class="text-xs text-slate-400">Filtra per categoria o operatore, modifica, ordina e scarica offerte.json</p>
                     </div>
                 </div>
                 <button onclick="closeAdminModal()" class="px-4 py-2 rounded-xl bg-rose-500/20 text-rose-400 hover:bg-rose-500 hover:text-white transition font-bold text-xs flex items-center gap-2 border border-rose-500/30">
-                    <i class="fa-solid fa-xmark text-base"></i> Chiudi Pannello
+                    <i class="fa-solid fa-xmark text-base"></i> Chiudi
                 </button>
             </div>
 
-            <!-- SEZIONE ESPORTA JSON PER GITHUB CON DATA E STRUTTURA AUTOMATICA -->
-            <div class="bg-slate-950 border border-cyan-500/30 p-4 rounded-xl space-y-2">
-                <h4 class="text-xs font-bold text-cyan-400 uppercase tracking-wider flex items-center gap-2">
-                    <i class="fa-solid fa-cloud-arrow-up"></i> Pubblicazione Rapida su GitHub
-                </h4>
-                <p class="text-xs text-slate-400">Cliccando sul tasto sottostante, la data di ultimo aggiornamento verrà inserita in cima al file e scaricherai l'archivio <strong>offerte.json</strong> perfetto per GitHub.</p>
-                <div class="pt-2">
-                    <button onclick="esportaDatiOfferte()" class="px-4 py-2 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-slate-950 text-xs font-bold transition flex items-center gap-2 shadow-lg shadow-cyan-600/20">
-                        <i class="fa-solid fa-download"></i> Scarica "offerte.json" Aggiornato
-                    </button>
+            <!-- BARRA ESPORTA JSON -->
+            <div class="bg-slate-950 border border-cyan-500/30 p-4 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div class="space-y-1">
+                    <h4 class="text-xs font-bold text-cyan-400 uppercase tracking-wider flex items-center gap-2">
+                        <i class="fa-solid fa-cloud-arrow-up"></i> Pubblicazione su GitHub
+                    </h4>
+                    <p class="text-xs text-slate-400">Aggiorna automaticamente la data e scarica <strong class="text-slate-200">offerte.json</strong> pronto da caricare.</p>
                 </div>
+                <button onclick="esportaDatiOfferte()" class="px-4 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 text-xs font-bold transition flex items-center justify-center gap-2 shadow-lg shadow-cyan-500/20 shrink-0">
+                    <i class="fa-solid fa-download"></i> Scarica offerte.json
+                </button>
             </div>
 
+            <!-- FILTRI RAPIDI E LISTA OFFERTE -->
             <div class="space-y-3">
-                <h4 class="text-sm font-bold text-white uppercase tracking-wider flex items-center gap-2">
-                    <i class="fa-solid fa-list-check text-cyan-400"></i> Gestione e Ordinamento Offerte per Categoria
-                </h4>
-                <p class="text-xs text-slate-400">Usa le frecce <strong>▲ / ▼</strong> per spostare le offerte in alto o in basso.</p>
-                
-                <div class="bg-slate-950 border border-slate-800 rounded-xl max-h-72 overflow-y-auto p-3 space-y-3" id="admin-offers-list"></div>
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <h4 class="text-sm font-bold text-white uppercase tracking-wider flex items-center gap-2">
+                        <i class="fa-solid fa-filter text-cyan-400"></i> Cerca e Filtra Offerte
+                    </h4>
+                    <span id="admin-filter-count" class="text-xs font-semibold text-cyan-400">0 offerte</span>
+                </div>
+
+                <!-- Controlli Filtro Semplificati -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-slate-950/90 p-3 rounded-xl border border-slate-800">
+                    <div>
+                        <label class="block text-[11px] font-semibold text-slate-400 mb-1">1. Categoria</label>
+                        <select id="admin-filter-category" onchange="onAdminCategoryFilterChange()" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-2 text-xs text-white focus:border-cyan-500 outline-none">
+                            <option value="all">Tutte le categorie</option>
+                            <option value="telefonia">📱 Telefonia & Fibra</option>
+                            <option value="energia">💡 Luce & Gas</option>
+                            <option value="rateizzi">📄 Smartphone a Rate</option>
+                            <option value="noleggio">🔄 Noleggio</option>
+                            <option value="contanti">💵 Cash / Senza Vincoli</option>
+                            <option value="accessori">🎧 Accessori</option>
+                            <option value="stampa3d">🧊 Stampa 3D</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-semibold text-slate-400 mb-1">2. Operatore / Brand</label>
+                        <select id="admin-filter-brand" onchange="renderAdminOffersList()" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-2 text-xs text-white focus:border-cyan-500 outline-none">
+                            <option value="all">Tutti gli operatori / brand</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-semibold text-slate-400 mb-1">3. Parola chiave</label>
+                        <div class="relative">
+                            <input type="text" id="admin-filter-search" oninput="renderAdminOffersList()" placeholder="es. Giga, Fibra, 128GB..." class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-2 pr-7 text-xs text-white focus:border-cyan-500 outline-none">
+                            <button type="button" onclick="resetAdminFilters()" class="absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-cyan-400 text-xs" title="Azzera filtri">
+                                <i class="fa-solid fa-rotate-left"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-slate-950 border border-slate-800 rounded-xl max-h-72 overflow-y-auto p-3 space-y-2" id="admin-offers-list"></div>
             </div>
 
             <hr class="border-slate-800">
@@ -1152,25 +1187,25 @@
                             </select>
                         </div>
                         <div>
-                            <label class="block text-xs font-medium text-slate-300 mb-1">Nome Brand / Tipologia</label>
-                            <input type="text" id="form-brand" placeholder="es. Apple, Samsung, Pulsee, Stampa 3D" required class="w-full bg-slate-800 border border-slate-700 rounded-xl p-2.5 text-sm text-white focus:border-cyan-500 outline-none">
+                            <label class="block text-xs font-medium text-slate-300 mb-1">Nome Brand / Operatore</label>
+                            <input type="text" id="form-brand" placeholder="es. TIM, WindTre, Iliad, Pulsee" required class="w-full bg-slate-800 border border-slate-700 rounded-xl p-2.5 text-sm text-white focus:border-cyan-500 outline-none">
                         </div>
                     </div>
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
                             <label class="block text-xs font-medium text-slate-300 mb-1">Titolo Prodotto / Offerta</label>
-                            <input type="text" id="form-title" placeholder="es. Drago Snodato PLA Silk" required class="w-full bg-slate-800 border border-slate-700 rounded-xl p-2.5 text-sm text-white focus:border-cyan-500 outline-none">
+                            <input type="text" id="form-title" placeholder="es. TIM Power Iron o Drago Snodato" required class="w-full bg-slate-800 border border-slate-700 rounded-xl p-2.5 text-sm text-white focus:border-cyan-500 outline-none">
                         </div>
                         <div>
                             <label class="block text-xs font-medium text-slate-300 mb-1">Prezzo / Canone</label>
-                            <input type="text" id="form-price" placeholder="es. € 12,00" required class="w-full bg-slate-800 border border-slate-700 rounded-xl p-2.5 text-sm text-white focus:border-cyan-500 outline-none">
+                            <input type="text" id="form-price" placeholder="es. € 6,99 / mese" required class="w-full bg-slate-800 border border-slate-700 rounded-xl p-2.5 text-sm text-white focus:border-cyan-500 outline-none">
                         </div>
                     </div>
 
                     <div>
                         <label class="block text-xs font-medium text-slate-300 mb-1">Dettagli / Caratteristiche Chiave</label>
-                        <input type="text" id="form-details" placeholder="es. Stampato in negozio, disponibile in vari colori" required class="w-full bg-slate-800 border border-slate-700 rounded-xl p-2.5 text-sm text-white focus:border-cyan-500 outline-none">
+                        <input type="text" id="form-details" placeholder="es. Minuti illimitati e 150GB in 5G" required class="w-full bg-slate-800 border border-slate-700 rounded-xl p-2.5 text-sm text-white focus:border-cyan-500 outline-none">
                     </div>
 
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -1178,6 +1213,7 @@
                             <label class="block text-xs font-medium text-slate-300 mb-1">Badge di Stato</label>
                             <select id="form-badge" class="w-full bg-slate-800 border border-slate-700 rounded-xl p-2.5 text-sm text-white focus:border-cyan-500 outline-none">
                                 <option value="In Vigore">🟢 In Vigore</option>
+                                <option value="Prorogata">🔵 Prorogata</option>
                                 <option value="Novità Mese">🔥 Novità Mese</option>
                                 <option value="Zero Anticipo">⭐ Zero Anticipo</option>
                                 <option value="Promo Speciale">⭐ Promo Speciale</option>
@@ -1189,13 +1225,13 @@
                         </div>
                         <div>
                             <label class="block text-xs font-medium text-slate-300 mb-1">Percorso Allegato (PDF, JPG, MP4)</label>
-                            <input type="text" id="form-pdf" placeholder="es. img/drago3d.jpg" required class="w-full bg-slate-800 border border-slate-700 rounded-xl p-2.5 text-sm text-white focus:border-cyan-500 outline-none">
+                            <input type="text" id="form-pdf" placeholder="es. pdf/tim.pdf o img/promo.jpg" required class="w-full bg-slate-800 border border-slate-700 rounded-xl p-2.5 text-sm text-white focus:border-cyan-500 outline-none">
                         </div>
                     </div>
 
                     <div class="pt-4 flex justify-between items-center gap-3 border-t border-slate-800">
                         <button type="button" onclick="closeAdminModal()" class="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs transition flex items-center gap-2">
-                            <i class="fa-solid fa-right-from-bracket"></i> Esci dall'Area Gestore
+                            <i class="fa-solid fa-right-from-bracket"></i> Esci
                         </button>
                         <div class="flex gap-3">
                             <button type="button" onclick="resetForm()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold">Annulla / Reset</button>
@@ -1209,16 +1245,25 @@
         </div>
     </div>
 
-    <!-- LOGICA JAVASCRIPT CON STRUTTURAZIONE RIGIDA DEL JSON -->
+    <!-- LOGICA JAVASCRIPT -->
     <script>
-        const ADMIN_PIN = "1976"; // Password riservata gestore
-        let currentVersion = "1.2"; // Versione tecnica del sito
+        const ADMIN_PIN = "1976";
+        let currentVersion = "1.3";
 
         const ALL_CATEGORIES = ['telefonia', 'energia', 'rateizzi', 'noleggio', 'contanti', 'accessori', 'stampa3d'];
+        const CATEGORY_LABELS = {
+            telefonia: 'Telefonia',
+            energia: 'Luce & Gas',
+            rateizzi: 'Rate',
+            noleggio: 'Noleggio',
+            contanti: 'Cash',
+            accessori: 'Accessori',
+            stampa3d: 'Stampa 3D'
+        };
 
         let fallbackData = {
-            version: "1.2",
-            lastUpdated: "25/11/2026",
+            version: "1.3",
+            lastUpdated: "01/12/2026",
             volantinoUrl: "pdf/volantino.pdf",
             telefonia: [
                 { id: 1, active: true, brand: "WindTre", title: "Super Fibra & Mobile", price: "€22,99 / mese", badge: "Promo Speciale", badgeColor: "bg-purple-500/20 text-purple-400 border-purple-500/30", details: "Fibra fino a 2.5 Gbps + Giga Illimitati per i già clienti.", pdfUrl: "pdf/wind3_fibra.pdf", expiryDate: "" },
@@ -1314,11 +1359,31 @@
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
+        function getBadgeStyleByName(badgeName) {
+            const b = (badgeName || '').trim().toLowerCase();
+            if (b.includes('prorogat')) {
+                return 'bg-sky-500/20 text-sky-300 border-sky-500/40 font-bold';
+            }
+            if (b.includes('novit')) {
+                return 'bg-rose-500/20 text-rose-300 border-rose-500/40 font-bold';
+            }
+            if (b.includes('vigore')) {
+                return 'bg-emerald-500/20 text-emerald-400 border-emerald-500/30';
+            }
+            if (b.includes('anticipo')) {
+                return 'bg-amber-500/20 text-amber-300 border-amber-500/40';
+            }
+            return 'bg-cyan-500/20 text-cyan-400 border-cyan-500/30';
+        }
+
         function getBadgeInfo(item) {
+            const baseBadgeText = item.badge || 'In Vigore';
+            const baseBadgeColor = getBadgeStyleByName(baseBadgeText);
+
             if (!item.expiryDate) {
                 return {
-                    text: item.badge || 'In Vigore',
-                    color: item.badgeColor || 'bg-cyan-500/20 text-cyan-400 border-cyan-500/30'
+                    text: baseBadgeText,
+                    color: baseBadgeColor
                 };
             }
 
@@ -1345,7 +1410,7 @@
                 const formattedDate = expDate.toLocaleDateString('it-IT', { day: '2-digit', month: '2-digit', year: 'numeric' });
                 return {
                     text: `📅 Scade il ${formattedDate}`,
-                    color: item.badgeColor || 'bg-cyan-500/20 text-cyan-400 border-cyan-500/30'
+                    color: baseBadgeColor
                 };
             }
         }
@@ -1389,7 +1454,7 @@
 
             if(fileName) {
                 return `<div class="${sizeClass} ${bgStyle} flex items-center justify-center shadow-xl overflow-hidden shrink-0 transition transform hover:scale-105">
-                            <img src="loghi/${fileName}" alt="${brandName}" class="${imgStyle}" onerror="this.parentElement.outerHTML='<div class=\\'${fallbackSizeClass} ${fallbackBg} text-white flex items-center justify-center uppercase shadow-xl border border-slate-600/40 shrink-0\\'>${fallbackText}</div>';">
+                            <img src="loghi/${fileName}" alt="${brandName}" class="${imgStyle}" onerror="this.parentElement.outerHTML='<div class=\'${fallbackSizeClass} ${fallbackBg} text-white flex items-center justify-center uppercase shadow-xl border border-slate-600/40 shrink-0\'>${fallbackText}</div>';">
                         </div>`;
             } else {
                 return `<div class="${fallbackSizeClass} ${fallbackBg} text-white flex items-center justify-center uppercase shadow-xl border border-cyan-400/40 shrink-0">${fallbackText}</div>`;
@@ -1401,7 +1466,7 @@
             if(!grid) return;
 
             const brandMap = new Map();
-            currentData.telefonia.forEach(i => {
+            (currentData.telefonia || []).forEach(i => {
                 if (i.active !== false) {
                     const originalName = i.brand.trim();
                     const cleanKey = originalName.toLowerCase();
@@ -1416,7 +1481,7 @@
             }
 
             grid.innerHTML = uniqueBrands.map(brand => `
-                <div onclick="selectTelefoniaBrand('${brand.replace(/'/g, "\\'")}')" class="glass-card rounded-3xl p-6 sm:p-8 hover:border-cyan-500 transition-all duration-300 transform hover:-translate-y-2 cursor-pointer group text-center space-y-4 glow-effect flex flex-col items-center justify-center">
+                <div onclick="selectTelefoniaBrand('${brand.replace(/'/g, "\'")}')" class="glass-card rounded-3xl p-6 sm:p-8 hover:border-cyan-500 transition-all duration-300 transform hover:-translate-y-2 cursor-pointer group text-center space-y-4 glow-effect flex flex-col items-center justify-center">
                     ${getBrandBadgeHtml(brand, true)}
                     <span class="inline-flex items-center text-xs font-bold text-cyan-400 group-hover:translate-x-1 transition pt-1">
                         Sfoglia Offerte <i class="fa-solid fa-arrow-right ml-1.5"></i>
@@ -1430,7 +1495,7 @@
             if(!container) return;
 
             const brandMap = new Map();
-            currentData.telefonia.forEach(i => {
+            (currentData.telefonia || []).forEach(i => {
                 if (i.active !== false) {
                     const originalName = i.brand.trim();
                     const cleanKey = originalName.toLowerCase();
@@ -1443,7 +1508,7 @@
 
             uniqueBrands.forEach(brand => {
                 const isActive = activeBrand.toLowerCase() === brand.toLowerCase();
-                html += `<button onclick="selectTelefoniaBrand('${brand.replace(/'/g, "\\'")}')" class="px-4 py-2 rounded-xl text-xs font-bold transition shrink-0 ${isActive ? 'bg-cyan-500 text-slate-950 shadow-lg shadow-cyan-500/20' : 'bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700'}">${brand}</button>`;
+                html += `<button onclick="selectTelefoniaBrand('${brand.replace(/'/g, "\'")}')" class="px-4 py-2 rounded-xl text-xs font-bold transition shrink-0 ${isActive ? 'bg-cyan-500 text-slate-950 shadow-lg shadow-cyan-500/20' : 'bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700'}">${brand}</button>`;
             });
 
             container.innerHTML = html;
@@ -1564,13 +1629,13 @@
                 let previewHtml = '';
                 if (isImage) {
                     previewHtml = `
-                        <div onclick="openPdfViewer('${item.pdfUrl}', '${item.brand.replace(/'/g, "\\'")} - ${item.title.replace(/'/g, "\\'")}')" class="my-3 w-full h-44 bg-slate-950/80 rounded-xl overflow-hidden border border-slate-800/80 flex items-center justify-center p-2 relative group-hover:border-cyan-500/40 transition cursor-pointer">
+                        <div onclick="openPdfViewer('${item.pdfUrl}', '${item.brand.replace(/'/g, "\'")} - ${item.title.replace(/'/g, "\'")}')" class="my-3 w-full h-44 bg-slate-950/80 rounded-xl overflow-hidden border border-slate-800/80 flex items-center justify-center p-2 relative group-hover:border-cyan-500/40 transition cursor-pointer">
                             <img src="${item.pdfUrl}" alt="${item.title}" class="max-w-full max-h-full object-contain drop-shadow-lg transition transform group-hover:scale-105">
                         </div>
                     `;
                 } else if (isVideo) {
                     previewHtml = `
-                        <div onclick="openPdfViewer('${item.pdfUrl}', '${item.brand.replace(/'/g, "\\'")} - ${item.title.replace(/'/g, "\\'")}')" class="my-3 w-full h-44 bg-slate-950/80 rounded-xl overflow-hidden border border-slate-800/80 flex items-center justify-center relative group-hover:border-cyan-500/40 transition cursor-pointer">
+                        <div onclick="openPdfViewer('${item.pdfUrl}', '${item.brand.replace(/'/g, "\'")} - ${item.title.replace(/'/g, "\'")}')" class="my-3 w-full h-44 bg-slate-950/80 rounded-xl overflow-hidden border border-slate-800/80 flex items-center justify-center relative group-hover:border-cyan-500/40 transition cursor-pointer">
                             <video autoplay muted loop playsinline class="w-full h-full object-cover">
                                 <source src="${item.pdfUrl}" type="video/mp4">
                             </video>
@@ -1583,7 +1648,7 @@
                     `;
                 } else {
                     previewHtml = `
-                        <div onclick="openPdfViewer('${item.pdfUrl}', '${item.brand.replace(/'/g, "\\'")} - ${item.title.replace(/'/g, "\\'")}')" class="my-3 w-full h-44 bg-gradient-to-br from-slate-900 to-slate-950 rounded-xl overflow-hidden border border-slate-800 flex flex-col items-center justify-center p-4 relative group-hover:border-cyan-500/40 transition shadow-inner cursor-pointer">
+                        <div onclick="openPdfViewer('${item.pdfUrl}', '${item.brand.replace(/'/g, "\'")} - ${item.title.replace(/'/g, "\'")}')" class="my-3 w-full h-44 bg-gradient-to-br from-slate-900 to-slate-950 rounded-xl overflow-hidden border border-slate-800 flex flex-col items-center justify-center p-4 relative group-hover:border-cyan-500/40 transition shadow-inner cursor-pointer">
                             <div class="absolute top-2.5 right-2.5 px-2 py-0.5 rounded bg-rose-500/20 text-rose-400 text-[10px] font-bold uppercase border border-rose-500/30">PDF Ufficiale</div>
                             <div class="w-12 h-14 bg-slate-800/90 rounded-lg border border-slate-700/80 flex flex-col items-center justify-center shadow-lg mb-2.5 group-hover:scale-105 transition">
                                 <i class="fa-solid fa-file-pdf text-2xl text-rose-500"></i>
@@ -1622,7 +1687,7 @@
                         </div>
                     </div>
                     <div class="pt-4 border-t border-slate-800/80 flex items-center justify-between gap-2">
-                        <button onclick="openPdfViewer('${item.pdfUrl}', '${item.brand.replace(/'/g, "\\'")} - ${item.title.replace(/'/g, "\\'")}')" class="flex-grow py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-cyan-500 hover:text-slate-950 text-slate-200 text-xs font-bold transition flex items-center justify-center gap-2">
+                        <button onclick="openPdfViewer('${item.pdfUrl}', '${item.brand.replace(/'/g, "\'")} - ${item.title.replace(/'/g, "\'")}')" class="flex-grow py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-cyan-500 hover:text-slate-950 text-slate-200 text-xs font-bold transition flex items-center justify-center gap-2">
                             <i class="fa-solid fa-file-invoice text-cyan-400"></i> Vedi Dettagli
                         </button>
                         <a href="https://wa.me/390810282087?text=${whatsAppMsg}" target="_blank" class="p-2.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500 text-emerald-400 hover:text-white transition shadow-md" title="Richiedi offerta su WhatsApp">
@@ -1748,6 +1813,7 @@
             if(userPin === null) return;
             
             if(userPin === ADMIN_PIN) {
+                populateAdminBrandFilter();
                 renderAdminOffersList();
                 document.getElementById('admin-modal').classList.remove('hidden');
             } else {
@@ -1757,59 +1823,124 @@
 
         function closeAdminModal() { document.getElementById('admin-modal').classList.add('hidden'); }
 
-        function renderAdminOffersList() {
-            const container = document.getElementById('admin-offers-list');
-            if(!container) return;
+        function populateAdminBrandFilter() {
+            const brandSelect = document.getElementById('admin-filter-brand');
+            const catSelect = document.getElementById('admin-filter-category');
+            if (!brandSelect || !catSelect) return;
 
-            let allItemsHtml = '';
-            const categories = [
-                { key: 'telefonia', name: '📱 Telefonia & Fibra' },
-                { key: 'energia', name: '💡 Luce & Gas' },
-                { key: 'rateizzi', name: '📄 Smartphone a Rate (Gestore)' },
-                { key: 'noleggio', name: '🔄 Noleggio Operativo Smartphone' },
-                { key: 'contanti', name: '💵 Senza Vincolo / Cash' },
-                { key: 'accessori', name: '🎧 Accessori in Store' },
-                { key: 'stampa3d', name: '🧊 Stampa 3D & Oggettistica' }
-            ];
+            const prevBrand = brandSelect.value || 'all';
+            const selectedCat = catSelect.value || 'all';
+            const brandsMap = new Map();
 
-            categories.forEach(cat => {
-                if(currentData[cat.key] && currentData[cat.key].length > 0) {
-                    allItemsHtml += `<div class="text-xs font-extrabold text-cyan-400 pt-3 pb-1 uppercase tracking-wider border-b border-slate-800">${cat.name}</div>`;
-                    
-                    currentData[cat.key].forEach((item, index) => {
-                        const isActive = item.active !== false;
-                        const statusBadge = isActive 
-                            ? `<span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 text-[10px] font-bold border border-emerald-500/30">Attiva</span>` 
-                            : `<span class="px-2 py-0.5 rounded bg-rose-500/20 text-rose-400 text-[10px] font-bold border border-rose-500/30">Sospesa</span>`;
-
-                        allItemsHtml += `
-                            <div class="flex items-center justify-between bg-slate-900/90 p-2.5 rounded-lg border border-slate-800 text-xs gap-2">
-                                <div class="truncate flex items-center gap-2">
-                                    <div class="flex flex-col gap-0.5 shrink-0">
-                                        <button onclick="moveOffer('${cat.key}', ${index}, -1)" class="w-5 h-4 bg-slate-800 hover:bg-cyan-500 hover:text-slate-950 text-slate-300 rounded text-[10px] flex items-center justify-center transition" title="Sposta Su">▲</button>
-                                        <button onclick="moveOffer('${cat.key}', ${index}, 1)" class="w-5 h-4 bg-slate-800 hover:bg-cyan-500 hover:text-slate-950 text-slate-300 rounded text-[10px] flex items-center justify-center transition" title="Sposta Giù">▼</button>
-                                    </div>
-                                    ${statusBadge}
-                                    <span class="font-bold text-white">${item.brand}</span> - ${item.title} <span class="text-slate-400">(${item.price})</span>
-                                </div>
-                                <div class="flex items-center gap-1.5 shrink-0">
-                                    <button onclick="cloneOffer('${cat.key}', ${item.id})" class="px-2 py-1 rounded bg-amber-500/20 text-amber-400 hover:bg-amber-500 hover:text-slate-950 transition font-bold flex items-center gap-1" title="Clona">
-                                        <i class="fa-solid fa-copy"></i> Clona
-                                    </button>
-                                    <button onclick="editOffer('${cat.key}', ${item.id})" class="px-2 py-1 rounded bg-cyan-500/20 text-cyan-400 hover:bg-cyan-500 hover:text-slate-950 transition font-bold flex items-center gap-1">
-                                        <i class="fa-solid fa-pen-to-square"></i> Modifica
-                                    </button>
-                                    <button onclick="deleteOffer('${cat.key}', ${item.id})" class="px-2 py-1 rounded bg-rose-500/20 text-rose-400 hover:bg-rose-500 hover:text-white transition font-bold flex items-center gap-1">
-                                        <i class="fa-solid fa-trash-can"></i> Elimina
-                                    </button>
-                                </div>
-                            </div>
-                        `;
-                    });
-                }
+            const categoriesToScan = selectedCat === 'all' ? ALL_CATEGORIES : [selectedCat];
+            categoriesToScan.forEach(cat => {
+                (currentData[cat] || []).forEach(item => {
+                    if (item.brand && item.brand.trim()) {
+                        const cleanName = item.brand.trim();
+                        const key = cleanName.toLowerCase();
+                        if (!brandsMap.has(key)) brandsMap.set(key, cleanName);
+                    }
+                });
             });
 
-            container.innerHTML = allItemsHtml || `<p class="text-slate-500 text-center py-4">Nessuna offerta in archivio.</p>`;
+            const sortedBrands = Array.from(brandsMap.values()).sort((a, b) => a.localeCompare(b, 'it'));
+            let html = `<option value="all">Tutti gli operatori / brand</option>`;
+            sortedBrands.forEach(b => {
+                html += `<option value="${b.replace(/"/g, '&quot;')}">${b}</option>`;
+            });
+
+            brandSelect.innerHTML = html;
+            const exists = Array.from(brandSelect.options).some(opt => opt.value.toLowerCase() === prevBrand.toLowerCase());
+            brandSelect.value = exists ? Array.from(brandSelect.options).find(opt => opt.value.toLowerCase() === prevBrand.toLowerCase()).value : 'all';
+        }
+
+        function onAdminCategoryFilterChange() {
+            populateAdminBrandFilter();
+            renderAdminOffersList();
+        }
+
+        function resetAdminFilters() {
+            document.getElementById('admin-filter-category').value = 'all';
+            populateAdminBrandFilter();
+            document.getElementById('admin-filter-brand').value = 'all';
+            document.getElementById('admin-filter-search').value = '';
+            renderAdminOffersList();
+        }
+
+        function renderAdminOffersList() {
+            const container = document.getElementById('admin-offers-list');
+            const countEl = document.getElementById('admin-filter-count');
+            if(!container) return;
+
+            const selectedCat = document.getElementById('admin-filter-category')?.value || 'all';
+            const selectedBrand = (document.getElementById('admin-filter-brand')?.value || 'all').toLowerCase();
+            const searchQuery = (document.getElementById('admin-filter-search')?.value || '').trim().toLowerCase();
+
+            const filteredRows = [];
+            const categoriesToScan = selectedCat === 'all' ? ALL_CATEGORIES : [selectedCat];
+
+            categoriesToScan.forEach(catKey => {
+                const list = currentData[catKey] || [];
+                list.forEach((item, index) => {
+                    const matchBrand = selectedBrand === 'all' || ((item.brand || '').trim().toLowerCase() === selectedBrand);
+                    const matchSearch = !searchQuery ||
+                        ((item.brand || '').toLowerCase().includes(searchQuery)) ||
+                        ((item.title || '').toLowerCase().includes(searchQuery)) ||
+                        ((item.details || '').toLowerCase().includes(searchQuery)) ||
+                        ((item.price || '').toLowerCase().includes(searchQuery));
+
+                    if (matchBrand && matchSearch) {
+                        filteredRows.push({ catKey, item, index });
+                    }
+                });
+            });
+
+            if (countEl) {
+                countEl.innerText = `${filteredRows.length} ${filteredRows.length === 1 ? 'offerta' : 'offerte'}`;
+            }
+
+            if (filteredRows.length === 0) {
+                container.innerHTML = `<p class="text-slate-500 text-center py-6 text-xs">Nessuna offerta trovata con i filtri selezionati.</p>`;
+                return;
+            }
+
+            container.innerHTML = filteredRows.map(({ catKey, item, index }) => {
+                const isActive = item.active !== false;
+                const statusBadge = isActive 
+                    ? `<span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 text-[10px] font-bold border border-emerald-500/30 shrink-0">Attiva</span>` 
+                    : `<span class="px-2 py-0.5 rounded bg-rose-500/20 text-rose-400 text-[10px] font-bold border border-rose-500/30 shrink-0">Sospesa</span>`;
+
+                const catBadge = `<span class="px-2 py-0.5 rounded bg-slate-800 text-cyan-300 text-[10px] font-semibold border border-slate-700 shrink-0">${CATEGORY_LABELS[catKey] || catKey}</span>`;
+                const promoBadge = item.badge ? `<span class="px-2 py-0.5 rounded bg-sky-500/15 text-sky-300 text-[10px] font-semibold border border-sky-500/30 shrink-0">${item.badge}</span>` : '';
+
+                return `
+                    <div class="flex items-center justify-between bg-slate-900/95 p-2.5 rounded-lg border border-slate-800 text-xs gap-2 hover:border-slate-700 transition">
+                        <div class="truncate flex items-center gap-2 min-w-0">
+                            <div class="flex flex-col gap-0.5 shrink-0">
+                                <button onclick="moveOffer('${catKey}', ${index}, -1)" class="w-5 h-4 bg-slate-800 hover:bg-cyan-500 hover:text-slate-950 text-slate-300 rounded text-[10px] flex items-center justify-center transition" title="Sposta Su">▲</button>
+                                <button onclick="moveOffer('${catKey}', ${index}, 1)" class="w-5 h-4 bg-slate-800 hover:bg-cyan-500 hover:text-slate-950 text-slate-300 rounded text-[10px] flex items-center justify-center transition" title="Sposta Giù">▼</button>
+                            </div>
+                            ${statusBadge}
+                            ${catBadge}
+                            <span class="font-bold text-white truncate">${item.brand}</span>
+                            <span class="text-slate-300 truncate">${item.title}</span>
+                            <span class="text-cyan-400 font-semibold shrink-0 hidden sm:inline">(${item.price})</span>
+                            ${promoBadge}
+                        </div>
+                        <div class="flex items-center gap-1.5 shrink-0">
+                            <button onclick="cloneOffer('${catKey}', ${item.id})" class="px-2 py-1 rounded bg-amber-500/20 text-amber-400 hover:bg-amber-500 hover:text-slate-950 transition font-bold flex items-center gap-1" title="Clona">
+                                <i class="fa-solid fa-copy"></i> <span class="hidden sm:inline">Clona</span>
+                            </button>
+                            <button onclick="editOffer('${catKey}', ${item.id})" class="px-2 py-1 rounded bg-cyan-500/20 text-cyan-400 hover:bg-cyan-500 hover:text-slate-950 transition font-bold flex items-center gap-1">
+                                <i class="fa-solid fa-pen-to-square"></i> <span class="hidden sm:inline">Modifica</span>
+                            </button>
+                            <button onclick="deleteOffer('${catKey}', ${item.id})" class="px-2 py-1 rounded bg-rose-500/20 text-rose-400 hover:bg-rose-500 hover:text-white transition font-bold flex items-center gap-1">
+                                <i class="fa-solid fa-trash-can"></i> <span class="hidden sm:inline">Elimina</span>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
         }
 
         function moveOffer(category, index, direction) {
@@ -1823,6 +1954,7 @@
             list[index] = list[newIndex];
             list[newIndex] = temp;
 
+            populateAdminBrandFilter();
             renderAdminOffersList();
             renderAllGrids();
 
@@ -1859,6 +1991,7 @@
             if(!currentData[actualCategory]) currentData[actualCategory] = [];
             currentData[actualCategory].unshift(clonedItem);
 
+            populateAdminBrandFilter();
             renderAdminOffersList();
             renderAllGrids();
 
@@ -1909,6 +2042,7 @@
                         currentData[cat] = currentData[cat].filter(item => String(item.id) !== String(id));
                     }
                 });
+                populateAdminBrandFilter();
                 renderAdminOffersList();
                 renderAllGrids();
                 
@@ -1922,6 +2056,7 @@
             e.preventDefault();
             const editId = document.getElementById('form-edit-id').value;
             const category = document.getElementById('form-category').value;
+            const selectedBadge = document.getElementById('form-badge').value;
             
             const offerData = {
                 id: editId ? (isNaN(Number(editId)) ? editId : Number(editId)) : Date.now(),
@@ -1929,8 +2064,8 @@
                 brand: document.getElementById('form-brand').value.trim(),
                 title: document.getElementById('form-title').value.trim(),
                 price: document.getElementById('form-price').value.trim(),
-                badge: document.getElementById('form-badge').value,
-                badgeColor: 'bg-cyan-500/20 text-cyan-400 border-cyan-500/30',
+                badge: selectedBadge,
+                badgeColor: getBadgeStyleByName(selectedBadge),
                 details: document.getElementById('form-details').value.trim(),
                 expiryDate: document.getElementById('form-expiry').value,
                 pdfUrl: document.getElementById('form-pdf').value.trim()
@@ -1968,6 +2103,7 @@
             }
 
             renderAllGrids();
+            populateAdminBrandFilter();
             renderAdminOffersList();
             resetForm();
             
@@ -1975,7 +2111,7 @@
                 localStorage.setItem('newtecstore_local_data', JSON.stringify(currentData));
             }
             
-            alert('Modifica salvata! Ora clicca su "Scarica offerte.json Aggiornato" nel pannello e caricalo su GitHub.');
+            alert('Modifica salvata! Ora clicca su "Scarica offerte.json" nel pannello e caricalo su GitHub.');
         }
 
         function resetForm() {
@@ -1986,7 +2122,6 @@
             document.getElementById('form-submit-btn').innerHTML = `<i class="fa-solid fa-plus mr-1"></i> Aggiungi Nuova Offerta`;
         }
 
-        // Funzione di esportazione con posizionamento forzato in cima di version e lastUpdated
         function esportaDatiOfferte() {
             const oggi = new Date();
             const giorno = String(oggi.getDate()).padStart(2, '0');
@@ -1995,7 +2130,7 @@
             const dataOggi = `${giorno}/${mese}/${anno}`;
 
             const exportObj = {
-                version: currentVersion || "1.2",
+                version: currentVersion || "1.3",
                 lastUpdated: dataOggi,
                 volantinoUrl: currentData.volantinoUrl || "pdf/volantino.pdf",
                 telefonia: currentData.telefonia || [],
