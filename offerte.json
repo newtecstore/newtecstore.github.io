@@ -1,8 +1,20 @@
 {
   "version": "1.1",
-  "lastUpdated": "26/11/2026",
+  "lastUpdated": "01/12/2026",
   "volantinoUrl": "pdf/volantino.pdf",
   "telefonia": [
+    {
+      "id": 1796149355628,
+      "active": true,
+      "brand": "TIM",
+      "title": "MNP da Iliad o MVNO",
+      "price": "da 4,99€ /mese",
+      "badge": "Novità Mese",
+      "badgeColor": "bg-cyan-500/20 text-cyan-400 border-cyan-500/30",
+      "details": "fino a 400GB in 5G da iliad ed altri virtuali",
+      "expiryDate": "",
+      "pdfUrl": "pdf/tim/tim_dicv.jpeg"
+    },
     {
       "id": 1795113452603,
       "active": true,
@@ -45,11 +57,11 @@
       "brand": "TIM",
       "title": "Offerta WIFI",
       "price": "a partire da €20,90",
-      "badge": "In Vigore",
+      "badge": "Novità Mese",
       "badgeColor": "bg-cyan-500/20 text-cyan-400 border-cyan-500/30",
       "details": "Consulta le offerte principali wifi",
       "expiryDate": "",
-      "pdfUrl": "pdf/tim/tim_fissop.jpeg"
+      "pdfUrl": "pdf/tim/tim_dicf.jpeg"
     },
     {
       "id": 1794654180499,
@@ -79,13 +91,13 @@
       "id": 1793700013923,
       "active": true,
       "brand": "tim",
-      "title": "Offerte Mobili Principali",
-      "price": "a partire da € 4,99 /mese",
+      "title": "Offerte Mobili MNP Premium",
+      "price": "a partire da € 7,99 /mese",
       "badge": "In Vigore",
       "badgeColor": "bg-cyan-500/20 text-cyan-400 border-cyan-500/30",
-      "details": "Offerte per MNP divise per operatore di provenienza",
+      "details": "fino a 300GB per i clienti provenienti da operatori principali",
       "expiryDate": "",
-      "pdfUrl": "pdf/tim/tim_mobilep.jpeg"
+      "pdfUrl": "pdf/tim/tim_dicm.jpeg"
     },
     {
       "id": 1793435915939,
