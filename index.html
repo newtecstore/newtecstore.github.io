@@ -953,8 +953,8 @@
         </div>
     </div>
 
-    <!-- MODALE ADMIN / GESTORE SEMPLIFICATO E FILTRABILE -->
-    <div id="admin-modal" class="fixed inset-0 z-50 hidden bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-2 sm:p-4 overflow-y-auto" onclick="if(event.target === this) closeAdminModal();">
+    <!-- MODALE ADMIN / GESTORE (NON SI CHIUDE CLICCANDO FUORI) -->
+    <div id="admin-modal" class="fixed inset-0 z-50 hidden bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-2 sm:p-4 overflow-y-auto">
         <div class="bg-slate-900 border border-cyan-500/40 w-full max-w-4xl max-h-[92vh] rounded-2xl p-6 shadow-2xl space-y-6 my-auto overflow-y-auto relative">
             
             <div class="flex items-center justify-between border-b border-slate-800 pb-4 sticky top-0 bg-slate-900 z-20 pt-2">
@@ -1121,7 +1121,7 @@
     <script>
         const ADMIN_PIN = "1976";
         // La versione del sito dipende esclusivamente dagli aggiornamenti di questo file index.html
-        const SITE_VERSION = "1.3";
+        const SITE_VERSION = "1.4";
 
         const ALL_CATEGORIES = ['telefonia', 'energia', 'rateizzi', 'noleggio', 'contanti', 'accessori', 'stampa3d'];
         const CATEGORY_LABELS = {
@@ -1324,7 +1324,7 @@
 
             if(fileName) {
                 return `<div class="${sizeClass} ${bgStyle} flex items-center justify-center shadow-xl overflow-hidden shrink-0 transition transform hover:scale-105">
-                            <img src="loghi/${fileName}" alt="${brandName}" class="${imgStyle}" onerror="this.parentElement.outerHTML='<div class='${fallbackSizeClass} ${fallbackBg} text-white flex items-center justify-center uppercase shadow-xl border border-slate-600/40 shrink-0'>${fallbackText}</div>';">
+                            <img src="loghi/${fileName}" alt="${brandName}" class="${imgStyle}" onerror="this.parentElement.outerHTML='<div class=\'${fallbackSizeClass} ${fallbackBg} text-white flex items-center justify-center uppercase shadow-xl border border-slate-600/40 shrink-0\'>${fallbackText}</div>';">
                         </div>`;
             } else {
                 return `<div class="${fallbackSizeClass} ${fallbackBg} text-white flex items-center justify-center uppercase shadow-xl border border-cyan-400/40 shrink-0">${fallbackText}</div>`;
@@ -1642,8 +1642,11 @@ Mi ricontattate per accordarci sull'orario?`;
         }
 
         function updateVolantinoView() {
+            const url = currentData.volantinoUrl || 'pdf/volantino.pdf';
             const iframe = document.getElementById('flyer-iframe');
-            if(iframe) iframe.src = currentData.volantinoUrl;
+            const downloadBtn = document.getElementById('flyer-download-btn');
+            if(iframe) iframe.src = url;
+            if(downloadBtn) downloadBtn.href = url;
         }
 
         function openPdfViewer(url, title) {
@@ -2039,6 +2042,15 @@ Mi ricontattate per accordarci sull'orario?`;
             document.body.removeChild(a);
             URL.revokeObjectURL(url);
         }
+
+        // Protezione contro ricaricamento o chiusura accidentale della scheda mentre il Pannello Gestore è aperto
+        window.addEventListener('beforeunload', function (e) {
+            const adminModal = document.getElementById('admin-modal');
+            if (adminModal && !adminModal.classList.contains('hidden')) {
+                e.preventDefault();
+                e.returnValue = '';
+            }
+        });
     </script>
 </body>
 </html>
