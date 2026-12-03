@@ -3,6 +3,18 @@
   "volantinoUrl": "pdf/volantino.pdf",
   "telefonia": [
     {
+      "id": 1796286332577,
+      "active": true,
+      "brand": "FASTWEB",
+      "title": "Tutta l'offerta Mobile",
+      "price": "da 9,95€ /mese",
+      "badge": "Novità Mese",
+      "badgeColor": "bg-rose-500/20 text-rose-300 border-rose-500/40 font-bold",
+      "details": "e se attivi anche fibra i giga diventano illimitati!!!",
+      "expiryDate": "",
+      "pdfUrl": "pdf/fastweb/fastweb_m.jpg"
+    },
+    {
       "id": 1796149355628,
       "active": true,
       "brand": "TIM",
