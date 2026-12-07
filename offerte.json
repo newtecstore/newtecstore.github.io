@@ -366,6 +366,18 @@
   ],
   "energia": [
     {
+      "id": 1796645818574,
+      "active": true,
+      "brand": "edison",
+      "title": "Easy Dynamic Luce/Gas",
+      "price": "PUN+0,018 €/kWh / PDR+0,055 €/smc",
+      "badge": "In Vigore",
+      "badgeColor": "bg-emerald-500/20 text-emerald-400 border-emerald-500/30",
+      "details": "Offerta prezzo Variabile con Prezzo fisso bloccato PVC 8,25€",
+      "expiryDate": "",
+      "pdfUrl": "pdf/lucegas/edison_var.pdf"
+    },
+    {
       "id": 1796643071797,
       "active": true,
       "brand": "sinergy",
@@ -406,9 +418,9 @@
       "active": true,
       "brand": "edison",
       "title": "Easy Fix Luce/Gas",
-      "price": "0,1909 €/kWh / 0,92 €/smc",
+      "price": "0,21727 €/kWh / 0,995 €/smc",
       "badge": "In Vigore",
-      "badgeColor": "bg-cyan-500/20 text-cyan-400 border-cyan-500/30",
+      "badgeColor": "bg-emerald-500/20 text-emerald-400 border-emerald-500/30",
       "details": "Prezzo fisso bloccato PVC 12€",
       "expiryDate": "",
       "pdfUrl": "pdf/lucegas/edison_fix.pdf"
