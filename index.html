@@ -311,7 +311,7 @@
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="grid-energia"></div>
 
                 <!-- BOX DEDICATO: ANALISI & PREVENTIVO BOLLETTA VIA WHATSAPP -->
-                <div class="mt-16 bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 border border-emerald-500/40 rounded-3xl p-6 lg:p-10 shadow-2xl relative overflow-hidden">
+                <div id="box-analisi-bolletta" class="mt-16 bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 border border-emerald-500/40 rounded-3xl p-6 lg:p-10 shadow-2xl relative overflow-hidden">
                     <div class="absolute top-0 right-0 w-96 h-96 bg-emerald-500/5 rounded-full blur-3xl pointer-events-none"></div>
                     
                     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
@@ -334,6 +334,12 @@
                             <h4 class="font-bold text-white text-base flex items-center gap-2">
                                 <i class="fa-solid fa-file-invoice text-emerald-400"></i> Richiedi Analisi Bolletta (WhatsApp)
                             </h4>
+                            <div id="bolletta-ref-banner" class="hidden items-center justify-between gap-2 px-3 py-2 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-xs text-emerald-200">
+                                <span id="bolletta-ref-text" class="truncate"></span>
+                                <button type="button" onclick="clearBollettaRef()" class="text-slate-400 hover:text-white text-[11px] font-bold shrink-0" title="Rimuovi offerta di riferimento">
+                                    <i class="fa-solid fa-xmark"></i>
+                                </button>
+                            </div>
                             <div class="space-y-3">
                                 <div>
                                     <label class="block text-xs font-medium text-slate-300 mb-1">Il tuo Nome e Cognome</label>
@@ -1154,7 +1160,7 @@
     <script>
         const ADMIN_PIN = "1976";
         // La versione del sito dipende esclusivamente dagli aggiornamenti di questo file index.html
-        const SITE_VERSION = "1.7";
+        const SITE_VERSION = "1.9";
 
         const ALL_CATEGORIES = ['telefonia', 'energia', 'rateizzi', 'noleggio', 'contanti', 'accessori', 'stampa3d'];
         const CATEGORY_LABELS = {
@@ -1176,7 +1182,9 @@
                 { id: 3, active: true, brand: "Iliad", title: "Giga 180 in 5G", price: "€9,99 / mese", badge: "Novità Mese", badgeColor: "bg-cyan-500/20 text-cyan-400 border-cyan-500/30", details: "180 Giga in 5G, Minuti e SMS illimitati senza sorprese.", pdfUrl: "pdf/iliad.pdf", expiryDate: "" }
             ],
             energia: [
-                { id: 101, active: true, brand: "Pulsee", title: "FIX 144 -36 MESI", price: "0,17195€/kWh / 0,884€/smc", badge: "In Vigore", badgeColor: "bg-emerald-500/20 text-emerald-400 border-emerald-500/30", details: "Prezzo fisso bloccato x 36 mesi e energimetro incluso", pdfUrl: "pdf/pulsee.pdf", expiryDate: "" }
+                { id: 101, active: true, brand: "Pulsee", title: "FIX 144 -36 MESI", price: "0,17195€/kWh / 0,884€/smc", badge: "In Vigore", badgeColor: "bg-emerald-500/20 text-emerald-400 border-emerald-500/30", details: "Prezzo fisso bloccato x 36 mesi e energimetro incluso", pdfUrl: "pdf/pulsee.pdf", expiryDate: "" },
+                { id: 102, active: true, brand: "Sinergy", title: "Luce Indicizzata PUN - 12 Mesi", price: "PUN + 0,012€/kWh", badge: "Novità Mese", badgeColor: "bg-cyan-500/20 text-cyan-400 border-cyan-500/30", details: "Tariffa luce variabile legata al PUN all'ingrosso con contributo ridotto per 12 mesi", pdfUrl: "pdf/sinergy_luce.pdf", expiryDate: "" },
+                { id: 103, active: true, brand: "Enel", title: "Gas Casa Prezzo Fisso 24 Mesi", price: "0,790€/smc", badge: "Prorogata", badgeColor: "bg-sky-500/20 text-sky-300 border-sky-500/40", details: "Forfait gas fisso bloccato per 24 mesi senza costi nascosti di attivazione", pdfUrl: "pdf/enel_gas.pdf", expiryDate: "" }
             ],
             rateizzi: [
                 { id: 201, active: true, brand: "Apple", title: "iPhone 15 128GB (Rate)", price: "€29,90 / mese", badge: "Zero Anticipo", badgeColor: "bg-blue-500/20 text-blue-400 border-blue-500/30", details: "Abbinabile a offerta TIM o WindTre. Kasko inclusa.", pdfUrl: "pdf/rate_iphone.pdf", expiryDate: "" }
@@ -1609,13 +1617,37 @@
 
             const container = document.getElementById('grid-energia');
             if (container && filtered.length === 0) {
+                const filterLabelParts = [];
+                if (activeEnergiaTypeFilter === 'luce') filterLabelParts.push('Solo Luce');
+                else if (activeEnergiaTypeFilter === 'gas') filterLabelParts.push('Solo Gas');
+                else if (activeEnergiaTypeFilter === 'dual') filterLabelParts.push('Luce + Gas (Dual)');
+                else if (activeEnergiaTypeFilter === 'fisso') filterLabelParts.push('Prezzo Fisso');
+                else if (activeEnergiaTypeFilter === 'indicizzato') filterLabelParts.push('Indicizzato');
+                if (activeEnergiaBrandFilter !== 'all') filterLabelParts.push(activeEnergiaBrandFilter);
+
+                const activeSummary = filterLabelParts.length > 0 ? ` (${filterLabelParts.join(' • ')})` : '';
+                const waQueryText = encodeURIComponent(`Ciao NewTecStore, sto cercando un'offerta Luce & Gas${activeSummary} e vorrei inviarvi la mia bolletta per un'analisi gratuita.`);
+
                 container.innerHTML = `
-                    <div class="col-span-full text-center py-12 px-4 bg-slate-900/60 border border-slate-800 rounded-2xl space-y-3">
-                        <p class="text-slate-300 text-sm font-semibold">Nessuna offerta Luce & Gas corrisponde ai filtri selezionati.</p>
-                        <p class="text-slate-400 text-xs">Prova ad azzerare i filtri oppure inviaci la tua bolletta qui sotto su WhatsApp per ricevere un'analisi gratuita.</p>
-                        <button type="button" onclick="resetEnergiaFilters()" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs transition">
-                            Mostra Tutte le Offerte
-                        </button>
+                    <div class="col-span-full text-center py-12 px-4 bg-slate-900/70 border border-emerald-500/30 rounded-2xl space-y-4">
+                        <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 mx-auto flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-file-invoice-dollar"></i>
+                        </div>
+                        <div class="space-y-1.5 max-w-lg mx-auto">
+                            <p class="text-white text-sm sm:text-base font-bold">Nessuna offerta in vetrina per i filtri selezionati${activeSummary}.</p>
+                            <p class="text-slate-400 text-xs leading-relaxed">In store attiviamo anche tariffe personalizzate su misura: inviaci subito la bolletta su WhatsApp o compila il modulo qui sotto per ricevere un confronto gratuito.</p>
+                        </div>
+                        <div class="flex flex-wrap items-center justify-center gap-2.5 pt-1">
+                            <button type="button" onclick="vaiAdAnalisiBolletta()" class="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs transition flex items-center gap-1.5 shadow-lg shadow-emerald-500/20">
+                                <i class="fa-solid fa-file-invoice"></i> Analizza la Mia Bolletta
+                            </button>
+                            <a href="https://wa.me/390810282087?text=${waQueryText}" target="_blank" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-emerald-600 text-emerald-300 hover:text-white border border-emerald-500/30 font-bold text-xs transition flex items-center gap-1.5">
+                                <i class="fa-brands fa-whatsapp text-sm"></i> Chiedi su WhatsApp
+                            </a>
+                            <button type="button" onclick="resetEnergiaFilters()" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs border border-slate-700 transition">
+                                Mostra Tutte le Offerte
+                            </button>
+                        </div>
                     </div>
                 `;
                 return;
@@ -1638,6 +1670,50 @@
             activeEnergiaTypeFilter = 'all';
             activeEnergiaBrandFilter = 'all';
             applyEnergiaFilters();
+        }
+
+        let selectedBollettaOfferRef = '';
+
+        function updateBollettaRefBanner() {
+            const banner = document.getElementById('bolletta-ref-banner');
+            const textEl = document.getElementById('bolletta-ref-text');
+            if (!banner || !textEl) return;
+            if (selectedBollettaOfferRef) {
+                textEl.innerHTML = `<i class="fa-solid fa-tag text-emerald-400 mr-1.5"></i> Confronto per: <strong>${escapeHtmlAttr(selectedBollettaOfferRef)}</strong>`;
+                banner.classList.remove('hidden');
+                banner.classList.add('flex');
+            } else {
+                banner.classList.add('hidden');
+                banner.classList.remove('flex');
+                textEl.innerHTML = '';
+            }
+        }
+
+        function clearBollettaRef() {
+            selectedBollettaOfferRef = '';
+            updateBollettaRefBanner();
+        }
+
+        function vaiAdAnalisiBolletta(offertaTitle = '', supplyHint = '') {
+            const box = document.getElementById('box-analisi-bolletta');
+            const utenzaSelect = document.getElementById('luce-utenza');
+            if (offertaTitle) {
+                selectedBollettaOfferRef = offertaTitle;
+            }
+            updateBollettaRefBanner();
+            if (utenzaSelect) {
+                const ref = (supplyHint || activeEnergiaTypeFilter || '').toLowerCase();
+                if (ref.includes('solo luce') || ref === 'luce') utenzaSelect.value = 'Solo Luce';
+                else if (ref.includes('solo gas') || ref === 'gas') utenzaSelect.value = 'Solo Gas';
+                else utenzaSelect.value = 'Luce e Gas';
+            }
+            if (box) {
+                box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                setTimeout(() => {
+                    const nomeInput = document.getElementById('luce-nome');
+                    if (nomeInput) nomeInput.focus();
+                }, 450);
+            }
         }
 
         function renderAllGrids() {
@@ -1731,7 +1807,7 @@
                 </div>
             `;
 
-            return { tagsRow, priceHtml };
+            return { tagsRow, priceHtml, supplyLabel };
         }
 
         function renderGrid(category, items, gridId) {
@@ -1813,13 +1889,19 @@
                             <p class="text-xs text-slate-300 mt-2.5 leading-relaxed">${item.details}</p>
                         </div>
                     </div>
-                    <div class="pt-4 border-t border-slate-800/80 flex items-center justify-between gap-2">
-                        <button type="button" data-url="${safeUrlAttr}" data-title="${safeTitleAttr}" onclick="openPdfViewer(this.dataset.url, this.dataset.title)" class="flex-grow py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-cyan-500 hover:text-slate-950 text-slate-200 text-xs font-bold transition flex items-center justify-center gap-2">
-                            <i class="fa-solid fa-file-invoice text-cyan-400"></i> Vedi Dettagli
-                        </button>
-                        <a href="https://wa.me/390810282087?text=${whatsAppMsg}" target="_blank" class="p-2.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500 text-emerald-400 hover:text-white transition shadow-md" title="Richiedi offerta su WhatsApp">
-                            <i class="fa-brands fa-whatsapp text-base"></i>
-                        </a>
+                    <div class="pt-4 border-t border-slate-800/80 space-y-2">
+                        <div class="flex items-center justify-between gap-2">
+                            <button type="button" data-url="${safeUrlAttr}" data-title="${safeTitleAttr}" onclick="openPdfViewer(this.dataset.url, this.dataset.title)" class="flex-grow py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-cyan-500 hover:text-slate-950 text-slate-200 text-xs font-bold transition flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-file-invoice text-cyan-400"></i> Vedi Dettagli
+                            </button>
+                            <a href="https://wa.me/390810282087?text=${whatsAppMsg}" target="_blank" class="p-2.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500 text-emerald-400 hover:text-white transition shadow-md" title="Richiedi offerta su WhatsApp">
+                                <i class="fa-brands fa-whatsapp text-base"></i>
+                            </a>
+                        </div>
+                        ${energiaMeta ? `
+                        <button type="button" data-offer="${safeTitleAttr}" data-supply="${escapeHtmlAttr(energiaMeta.supplyLabel)}" onclick="vaiAdAnalisiBolletta(this.dataset.offer, this.dataset.supply)" class="w-full py-2 px-3 rounded-xl bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-300 border border-emerald-500/25 text-[11px] font-bold transition flex items-center justify-center gap-1.5">
+                            <i class="fa-solid fa-scale-balanced text-emerald-400"></i> Confronta gratis con la tua bolletta
+                        </button>` : ''}
                     </div>
                 </div>
             `}).join('');
@@ -1835,11 +1917,12 @@
                 return;
             }
 
+            const rifLine = selectedBollettaOfferRef ? `\n🏷️ *Offerta di riferimento:* ${selectedBollettaOfferRef}` : '';
             const testo = `Ciao NewTecStore, vorrei richiedere l'analisi gratuita della mia bolletta.
 
 👤 *Nome:* ${nome}
 📞 *Telefono:* ${tel}
-💡 *Utenza:* ${utenza}
+💡 *Utenza:* ${utenza}${rifLine}
 
 [Allego qui sotto la foto o il PDF della bolletta]`;
             window.open(`https://wa.me/390810282087?text=${encodeURIComponent(testo)}`, '_blank');
@@ -1883,7 +1966,9 @@ Mi ricontattate per accordarci sull'orario?`;
                         i.active !== false && (
                             (i.brand && i.brand.toLowerCase().includes(q)) || 
                             (i.title && i.title.toLowerCase().includes(q)) || 
-                            (i.details && i.details.toLowerCase().includes(q))
+                            (i.details && i.details.toLowerCase().includes(q)) ||
+                            (i.price && String(i.price).toLowerCase().includes(q)) ||
+                            (i.badge && i.badge.toLowerCase().includes(q))
                         )
                     );
                     allResults = allResults.concat(matches);
