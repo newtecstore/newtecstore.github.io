@@ -282,6 +282,32 @@
                     </div>
                 </div>
                 
+                <!-- FILTRI RAPIDI LUCE & GAS (TIPOLOGIA + GESTORE DINAMICO) -->
+                <div class="bg-slate-900/70 border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-4">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                        <span class="text-xs font-bold uppercase tracking-wider text-emerald-400 flex items-center gap-2">
+                            <i class="fa-solid fa-filter"></i> Filtra Offerte Luce & Gas
+                        </span>
+                        <div class="flex items-center gap-3">
+                            <span id="energia-results-count" class="text-xs font-semibold text-slate-400"></span>
+                            <button type="button" id="energia-reset-btn" onclick="resetEnergiaFilters()" class="hidden text-xs font-bold text-cyan-400 hover:text-cyan-300 transition flex items-center gap-1">
+                                <i class="fa-solid fa-rotate-left"></i> Azzera Filtri
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="space-y-3">
+                        <div class="flex flex-col sm:flex-row sm:items-center gap-2">
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 sm:w-24 shrink-0">Fornitura:</span>
+                            <div class="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none" id="energia-type-filters"></div>
+                        </div>
+                        <div class="flex flex-col sm:flex-row sm:items-center gap-2">
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 sm:w-24 shrink-0">Gestore:</span>
+                            <div class="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none" id="energia-brand-filters"></div>
+                        </div>
+                    </div>
+                </div>
+
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="grid-energia"></div>
 
                 <!-- BOX DEDICATO: ANALISI & PREVENTIVO BOLLETTA VIA WHATSAPP -->
@@ -1128,7 +1154,7 @@
     <script>
         const ADMIN_PIN = "1976";
         // La versione del sito dipende esclusivamente dagli aggiornamenti di questo file index.html
-        const SITE_VERSION = "1.5";
+        const SITE_VERSION = "1.6";
 
         const ALL_CATEGORIES = ['telefonia', 'energia', 'rateizzi', 'noleggio', 'contanti', 'accessori', 'stampa3d'];
         const CATEGORY_LABELS = {
@@ -1252,6 +1278,7 @@
 
             if(sectionId === 'smartphone') resetDeviceView();
             if(sectionId === 'telefonia') resetTelefoniaBrandView();
+            if(sectionId === 'energia') resetEnergiaFilters();
 
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
@@ -1492,10 +1519,130 @@
             document.getElementById('mobile-menu').classList.toggle('hidden');
         }
 
+        let activeEnergiaTypeFilter = 'all';
+        let activeEnergiaBrandFilter = 'all';
+
+        function matchesEnergiaType(item, filterKey) {
+            if (filterKey === 'all') return true;
+            const text = `${item.title || ''} ${item.price || ''} ${item.details || ''} ${item.badge || ''}`.toLowerCase();
+            const hasLuce = /\b(luce|kwh|pun|elettric|monorari|biorari|f1|f2|f3)\b/.test(text);
+            const hasGas = /\b(gas|smc|psv|metano|termic)\b/.test(text);
+            const isDualExplicit = /\b(dual|luce\s*[+&e]\s*gas|gas\s*[+&e]\s*luce)\b/.test(text) || (hasLuce && hasGas);
+
+            if (filterKey === 'dual') return isDualExplicit;
+            if (filterKey === 'luce') return hasLuce && !isDualExplicit;
+            if (filterKey === 'gas') return hasGas && !isDualExplicit;
+            if (filterKey === 'fisso') return /\b(fiss[oaie]|bloccato|fix)\b/.test(text);
+            if (filterKey === 'indicizzato') return /\b(indicizzat[oaie]|variabil[ei]|pun|psv|spread|ingrosso)\b/.test(text);
+            return true;
+        }
+
+        function renderEnergiaFilters() {
+            const typeContainer = document.getElementById('energia-type-filters');
+            const brandContainer = document.getElementById('energia-brand-filters');
+            if (!typeContainer || !brandContainer) return;
+
+            const typeOptions = [
+                { key: 'all', label: 'Tutti' },
+                { key: 'luce', label: 'Solo Luce' },
+                { key: 'gas', label: 'Solo Gas' },
+                { key: 'dual', label: 'Luce + Gas (Dual)' },
+                { key: 'fisso', label: 'Prezzo Fisso' },
+                { key: 'indicizzato', label: 'Indicizzato' }
+            ];
+
+            typeContainer.innerHTML = typeOptions.map(opt => {
+                const isActive = activeEnergiaTypeFilter === opt.key;
+                const cls = isActive
+                    ? 'bg-emerald-500 text-slate-950 shadow-lg shadow-emerald-500/20'
+                    : 'bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700';
+                return `<button type="button" onclick="setEnergiaTypeFilter('${opt.key}')" class="px-3.5 py-1.5 rounded-xl text-xs font-bold transition shrink-0 ${cls}">${opt.label}</button>`;
+            }).join('');
+
+            const activeEnergia = (currentData.energia || []).filter(i => i.active !== false);
+            const brandMap = new Map();
+            activeEnergia.forEach(item => {
+                if (item.brand && item.brand.trim()) {
+                    const cleanName = item.brand.trim();
+                    const key = cleanName.toLowerCase();
+                    if (!brandMap.has(key)) brandMap.set(key, cleanName);
+                }
+            });
+
+            const uniqueBrands = Array.from(brandMap.values()).sort((a, b) => a.localeCompare(b, 'it'));
+            let brandHtml = `<button type="button" onclick="setEnergiaBrandFilter('all')" class="px-3.5 py-1.5 rounded-xl text-xs font-bold transition shrink-0 ${activeEnergiaBrandFilter === 'all' ? 'bg-cyan-500 text-slate-950 shadow-lg shadow-cyan-500/20' : 'bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700'}">Tutti i Gestori</button>`;
+
+            uniqueBrands.forEach(brand => {
+                const isActive = activeEnergiaBrandFilter.toLowerCase() === brand.toLowerCase();
+                const cls = isActive
+                    ? 'bg-cyan-500 text-slate-950 shadow-lg shadow-cyan-500/20'
+                    : 'bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700';
+                brandHtml += `<button type="button" data-brand="${escapeHtmlAttr(brand)}" onclick="setEnergiaBrandFilter(this.dataset.brand)" class="px-3.5 py-1.5 rounded-xl text-xs font-bold transition shrink-0 ${cls}">${escapeHtmlAttr(brand)}</button>`;
+            });
+
+            brandContainer.innerHTML = brandHtml;
+        }
+
+        function applyEnergiaFilters() {
+            const activeEnergia = (currentData.energia || []).filter(i => i.active !== false);
+            const filtered = activeEnergia.filter(item => {
+                const okType = matchesEnergiaType(item, activeEnergiaTypeFilter);
+                const okBrand = activeEnergiaBrandFilter === 'all' || ((item.brand || '').trim().toLowerCase() === activeEnergiaBrandFilter.trim().toLowerCase());
+                return okType && okBrand;
+            });
+
+            renderEnergiaFilters();
+
+            const countEl = document.getElementById('energia-results-count');
+            if (countEl) {
+                countEl.innerText = `${filtered.length} ${filtered.length === 1 ? 'offerta trovata' : 'offerte trovate'}`;
+            }
+
+            const resetBtn = document.getElementById('energia-reset-btn');
+            if (resetBtn) {
+                if (activeEnergiaTypeFilter !== 'all' || activeEnergiaBrandFilter !== 'all') {
+                    resetBtn.classList.remove('hidden');
+                } else {
+                    resetBtn.classList.add('hidden');
+                }
+            }
+
+            const container = document.getElementById('grid-energia');
+            if (container && filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="col-span-full text-center py-12 px-4 bg-slate-900/60 border border-slate-800 rounded-2xl space-y-3">
+                        <p class="text-slate-300 text-sm font-semibold">Nessuna offerta Luce & Gas corrisponde ai filtri selezionati.</p>
+                        <p class="text-slate-400 text-xs">Prova ad azzerare i filtri oppure inviaci la tua bolletta qui sotto su WhatsApp per ricevere un'analisi gratuita.</p>
+                        <button type="button" onclick="resetEnergiaFilters()" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs transition">
+                            Mostra Tutte le Offerte
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+
+            renderGrid('energia', filtered, 'grid-energia');
+        }
+
+        function setEnergiaTypeFilter(typeKey) {
+            activeEnergiaTypeFilter = typeKey;
+            applyEnergiaFilters();
+        }
+
+        function setEnergiaBrandFilter(brandName) {
+            activeEnergiaBrandFilter = brandName;
+            applyEnergiaFilters();
+        }
+
+        function resetEnergiaFilters() {
+            activeEnergiaTypeFilter = 'all';
+            activeEnergiaBrandFilter = 'all';
+            applyEnergiaFilters();
+        }
+
         function renderAllGrids() {
             renderTelefoniaBrandCards();
-            const activeEnergia = (currentData.energia || []).filter(i => i.active !== false);
-            renderGrid('energia', activeEnergia, 'grid-energia');
+            applyEnergiaFilters();
 
             const activeStampa3d = (currentData.stampa3d || []).filter(i => i.active !== false);
             const stampa3dWrapper = document.getElementById('stampa3d-catalog-wrapper');
