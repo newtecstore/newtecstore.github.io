@@ -1154,7 +1154,7 @@
     <script>
         const ADMIN_PIN = "1976";
         // La versione del sito dipende esclusivamente dagli aggiornamenti di questo file index.html
-        const SITE_VERSION = "1.6";
+        const SITE_VERSION = "1.7";
 
         const ALL_CATEGORIES = ['telefonia', 'energia', 'rateizzi', 'noleggio', 'contanti', 'accessori', 'stampa3d'];
         const CATEGORY_LABELS = {
@@ -1656,6 +1656,84 @@
             }
         }
 
+        function getEnergiaVisualMeta(item) {
+            const text = `${item.title || ''} ${item.price || ''} ${item.details || ''} ${item.badge || ''}`.toLowerCase();
+            const hasLuce = /\b(luce|kwh|pun|elettric|monorari|biorari|f1|f2|f3)\b/.test(text);
+            const hasGas = /\b(gas|smc|psv|metano|termic)\b/.test(text);
+            const isDual = /\b(dual|luce\s*[+&e]\s*gas|gas\s*[+&e]\s*luce)\b/.test(text) || (hasLuce && hasGas);
+
+            let supplyLabel = 'Luce & Gas';
+            let supplyIcon = 'fa-bolt';
+            let supplyStyle = 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30';
+
+            if (isDual) {
+                supplyLabel = 'Luce + Gas (Dual)';
+                supplyIcon = 'fa-bolt';
+                supplyStyle = 'bg-purple-500/15 text-purple-300 border-purple-500/30';
+            } else if (hasLuce) {
+                supplyLabel = 'Solo Luce';
+                supplyIcon = 'fa-lightbulb';
+                supplyStyle = 'bg-amber-500/15 text-amber-300 border-amber-500/30';
+            } else if (hasGas) {
+                supplyLabel = 'Solo Gas';
+                supplyIcon = 'fa-fire-flame-simple';
+                supplyStyle = 'bg-sky-500/15 text-sky-300 border-sky-500/30';
+            }
+
+            const isFisso = /\b(fiss[oaie]|bloccato|fix)\b/.test(text);
+            const isIndicizzato = /\b(indicizzat[oaie]|variabil[ei]|pun|psv|spread|ingrosso)\b/.test(text);
+
+            let rateTypeHtml = '';
+            if (isFisso && !isIndicizzato) {
+                rateTypeHtml = `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-cyan-500/15 text-cyan-300 border border-cyan-500/30"><i class="fa-solid fa-lock text-[10px]"></i> Prezzo Fisso</span>`;
+            } else if (isIndicizzato) {
+                rateTypeHtml = `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-indigo-500/15 text-indigo-300 border border-indigo-500/30"><i class="fa-solid fa-chart-line text-[10px]"></i> Indicizzato</span>`;
+            }
+
+            const durationMatch = text.match(/\b(12|24|36)\s*mesi\b/);
+            const durationHtml = durationMatch
+                ? `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-slate-800 text-slate-200 border border-slate-700"><i class="fa-regular fa-calendar-check text-[10px] text-emerald-400"></i> ${durationMatch[1]} Mesi</span>`
+                : '';
+
+            const rawPrice = String(item.price || '').trim();
+            const splitParts = rawPrice.split(/\s*(?:\/|\||\+|•)\s*/).filter(p => /€|kwh|smc|mese|pun|psv/i.test(p));
+            let priceHtml = `<div class="text-xl font-extrabold text-cyan-400 leading-snug">${rawPrice}</div>`;
+
+            if (splitParts.length >= 2) {
+                priceHtml = `
+                    <div class="grid grid-cols-1 gap-1.5">
+                        ${splitParts.map(part => {
+                            const isGasPart = /smc|psv|gas/i.test(part);
+                            const isLucePart = /kwh|pun|luce/i.test(part);
+                            const unitTag = isGasPart
+                                ? `<span class="text-[10px] font-extrabold uppercase px-1.5 py-0.5 rounded bg-sky-500/20 text-sky-300">Gas</span>`
+                                : isLucePart
+                                    ? `<span class="text-[10px] font-extrabold uppercase px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300">Luce</span>`
+                                    : `<span class="text-[10px] font-extrabold uppercase px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300">Tariffa</span>`;
+                            return `<div class="flex items-center justify-between gap-2 bg-slate-950/70 px-2.5 py-1.5 rounded-lg border border-slate-800/80">
+                                ${unitTag}
+                                <span class="text-sm sm:text-base font-extrabold text-emerald-400">${part}</span>
+                            </div>`;
+                        }).join('')}
+                    </div>
+                `;
+            } else {
+                priceHtml = `<div class="text-lg sm:text-xl font-extrabold text-emerald-400 leading-snug">${rawPrice}</div>`;
+            }
+
+            const tagsRow = `
+                <div class="flex flex-wrap items-center gap-1.5 mb-2.5">
+                    <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-[11px] font-bold border ${supplyStyle}">
+                        <i class="fa-solid ${supplyIcon} text-[10px]"></i> ${supplyLabel}
+                    </span>
+                    ${rateTypeHtml}
+                    ${durationHtml}
+                </div>
+            `;
+
+            return { tagsRow, priceHtml };
+        }
+
         function renderGrid(category, items, gridId) {
             const container = document.getElementById(gridId);
             if(!container) return;
@@ -1670,6 +1748,8 @@
                 const safeTitleAttr = escapeHtmlAttr(`${item.brand || ''} - ${item.title || ''}`);
                 const isImage = isImageUrl(rawUrl);
                 const isVideo = isVideoUrl(rawUrl);
+                const isEnergiaItem = category === 'energia' || gridId === 'grid-energia';
+                const energiaMeta = isEnergiaItem ? getEnergiaVisualMeta(item) : null;
 
                 let previewHtml = '';
                 if (isImage) {
@@ -1726,9 +1806,11 @@
 
                         ${previewHtml}
 
-                        <div class="my-3 p-3 rounded-xl bg-slate-900/80 border border-slate-800">
-                            <div class="text-xl font-extrabold text-cyan-400">${item.price}</div>
-                            <p class="text-xs text-slate-300 mt-2 leading-relaxed">${item.details}</p>
+                        ${energiaMeta ? energiaMeta.tagsRow : ''}
+
+                        <div class="my-3 p-3.5 rounded-xl bg-slate-900/80 border ${energiaMeta ? 'border-emerald-500/20' : 'border-slate-800'}">
+                            ${energiaMeta ? energiaMeta.priceHtml : `<div class="text-xl font-extrabold text-cyan-400">${item.price}</div>`}
+                            <p class="text-xs text-slate-300 mt-2.5 leading-relaxed">${item.details}</p>
                         </div>
                     </div>
                     <div class="pt-4 border-t border-slate-800/80 flex items-center justify-between gap-2">
