@@ -366,6 +366,30 @@
   ],
   "energia": [
     {
+      "id": 1796646401438,
+      "active": true,
+      "brand": "engie",
+      "title": "Luce prezzo fisso",
+      "price": "0,1397€/kWh",
+      "badge": "Novità Mese",
+      "badgeColor": "bg-rose-500/20 text-rose-300 border-rose-500/40 font-bold",
+      "details": "corrispettivo fisso 13€",
+      "expiryDate": "",
+      "pdfUrl": "pdf/lucegas/angie_fixluce.png"
+    },
+    {
+      "id": 1796646393218,
+      "active": true,
+      "brand": "engie",
+      "title": "Gas prezzo fisso",
+      "price": "0,67€/smc",
+      "badge": "Novità Mese",
+      "badgeColor": "bg-rose-500/20 text-rose-300 border-rose-500/40 font-bold",
+      "details": "corrispettivo fisso 13€",
+      "expiryDate": "",
+      "pdfUrl": "pdf/lucegas/angie_fixgas.png"
+    },
+    {
       "id": 1796645818574,
       "active": true,
       "brand": "edison",
