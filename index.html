@@ -626,7 +626,7 @@
                     </div>
                     <div class="flex items-center gap-5 relative z-10 text-center sm:text-left flex-col sm:flex-row">
                         <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-slate-900 border border-emerald-500/40 flex items-center justify-center p-2 shrink-0 shadow-lg overflow-hidden">
-                            <img src="loghi/oppo.png" alt="OPPO Logo" class="w-full h-full object-contain" onerror="this.parentElement.innerHTML='<i class='fa-solid fa-award text-3xl text-emerald-400'></i>';">
+                            <img src="loghi/oppo.png" alt="OPPO Logo" class="w-full h-full object-contain" onerror="this.parentElement.innerHTML='<i class=\'fa-solid fa-award text-3xl text-emerald-400\'></i>';">
                         </div>
                         <div class="space-y-1">
                             <span class="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-400 text-[10px] font-extrabold uppercase tracking-widest border border-emerald-500/30">Certificazione Ufficiale</span>
@@ -1176,8 +1176,7 @@
                 .replace(/'/g, '&#39;')
                 .replace(/</g, '&lt;')
                 .replace(/>/g, '&gt;')
-                .replace(/?
-/g, ' ');
+                .replace(/\r?\n/g, ' ');
         }
 
         function isImageUrl(url) {
