@@ -418,12 +418,12 @@
       "active": true,
       "brand": "Pulsee",
       "title": "FIX 144 -36 MESI",
-      "price": "0,17195€/kWh / 0,884€/smc",
+      "price": "0,17475€/kWh / 0,884€/smc",
       "badge": "In Vigore",
-      "badgeColor": "bg-cyan-500/20 text-cyan-400 border-cyan-500/30",
+      "badgeColor": "bg-emerald-500/20 text-emerald-400 border-emerald-500/30",
       "details": "Prezzo fisso bloccato x 36 mesi e energimetro incluso",
       "expiryDate": "",
-      "pdfUrl": "pdf/lucegas/pulsee_fix36.pdf"
+      "pdfUrl": "pdf/lucegas/pulsee_fix36.pngpdf"
     }
   ],
   "rateizzi": [
