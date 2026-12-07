@@ -1,7 +1,43 @@
 {
-  "lastUpdated": "03/12/2026",
+  "lastUpdated": "07/12/2026",
   "volantinoUrl": "pdf/volantino.pdf",
   "telefonia": [
+    {
+      "id": 1796636774917,
+      "active": true,
+      "brand": "iliad",
+      "title": "Tutta l'offerta Fibra",
+      "price": "a partire da €23,95 /mese",
+      "badge": "Novità Mese",
+      "badgeColor": "bg-rose-500/20 text-rose-300 border-rose-500/40 font-bold",
+      "details": "Consulta l' offerta fibra di iliad !!!",
+      "expiryDate": "2027-01-21",
+      "pdfUrl": "pdf/iliad/iliad_f.jpg"
+    },
+    {
+      "id": 1796636683275,
+      "active": true,
+      "brand": "iliad",
+      "title": "Tutta l'offerta Mobile",
+      "price": "a partire da €4,99 /mese",
+      "badge": "Novità Mese",
+      "badgeColor": "bg-rose-500/20 text-rose-300 border-rose-500/40 font-bold",
+      "details": "Consulta le offerte mobili di iliad con le nuove Top!!!!",
+      "expiryDate": "2027-01-21",
+      "pdfUrl": "pdf/iliad/iliad_m.jpg"
+    },
+    {
+      "id": 1796635351682,
+      "active": true,
+      "brand": "FASTWEB",
+      "title": "Tutta l'offerta Fibra",
+      "price": "da 23,95€ /mese",
+      "badge": "Novità Mese",
+      "badgeColor": "bg-rose-500/20 text-rose-300 border-rose-500/40 font-bold",
+      "details": "Senza costi di attivazione + Giga illimitati per i clienti mobili!",
+      "expiryDate": "",
+      "pdfUrl": "pdf/fastweb/fastweb_f.jpg"
+    },
     {
       "id": 1796286332577,
       "active": true,
