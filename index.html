@@ -949,6 +949,13 @@
                     <source id="modal-video-source" src="" type="video/mp4">
                     Il tuo browser non supporta la riproduzione dei video.
                 </video>
+                <div id="modal-media-error" class="hidden text-center p-6 space-y-3">
+                    <div class="w-12 h-12 rounded-full bg-rose-500/20 text-rose-400 flex items-center justify-center mx-auto text-xl">
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                    </div>
+                    <p class="text-sm font-bold text-white">Impossibile caricare l'anteprima del file</p>
+                    <p class="text-xs text-slate-400">Verifica il percorso allegato o usa il pulsante "Apri Esterno" in alto a destra.</p>
+                </div>
             </div>
         </div>
     </div>
@@ -1121,7 +1128,7 @@
     <script>
         const ADMIN_PIN = "1976";
         // La versione del sito dipende esclusivamente dagli aggiornamenti di questo file index.html
-        const SITE_VERSION = "1.4";
+        const SITE_VERSION = "1.5";
 
         const ALL_CATEGORIES = ['telefonia', 'energia', 'rateizzi', 'noleggio', 'contanti', 'accessori', 'stampa3d'];
         const CATEGORY_LABELS = {
@@ -1161,6 +1168,27 @@
         };
 
         let currentData = fallbackData;
+
+        function escapeHtmlAttr(value) {
+            return String(value ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/?
+/g, ' ');
+        }
+
+        function isImageUrl(url) {
+            const cleanUrl = (url || '').trim().toLowerCase();
+            return /\.(jpg|jpeg|png|webp|gif)(\?|#|$)/i.test(cleanUrl) || cleanUrl.startsWith('data:image/');
+        }
+
+        function isVideoUrl(url) {
+            const cleanUrl = (url || '').trim().toLowerCase();
+            return /\.(mp4|webm|ogg)(\?|#|$)/i.test(cleanUrl);
+        }
 
         window.addEventListener('DOMContentLoaded', () => {
             if (window.location.protocol === 'file:') {
@@ -1324,7 +1352,7 @@
 
             if(fileName) {
                 return `<div class="${sizeClass} ${bgStyle} flex items-center justify-center shadow-xl overflow-hidden shrink-0 transition transform hover:scale-105">
-                            <img src="loghi/${fileName}" alt="${brandName}" class="${imgStyle}" onerror="this.parentElement.outerHTML='<div class=\'${fallbackSizeClass} ${fallbackBg} text-white flex items-center justify-center uppercase shadow-xl border border-slate-600/40 shrink-0\'>${fallbackText}</div>';">
+                            <img src="loghi/${fileName}" alt="${escapeHtmlAttr(brandName)}" class="${imgStyle}" onerror="this.parentElement.outerHTML='<div class=\'${fallbackSizeClass} ${fallbackBg} text-white flex items-center justify-center uppercase shadow-xl border border-slate-600/40 shrink-0\'>${fallbackText}</div>';">
                         </div>`;
             } else {
                 return `<div class="${fallbackSizeClass} ${fallbackBg} text-white flex items-center justify-center uppercase shadow-xl border border-cyan-400/40 shrink-0">${fallbackText}</div>`;
@@ -1351,7 +1379,7 @@
             }
 
             grid.innerHTML = uniqueBrands.map(brand => `
-                <div onclick="selectTelefoniaBrand('${brand.replace(/'/g, "\'")}')" class="glass-card rounded-3xl p-6 sm:p-8 hover:border-cyan-500 transition-all duration-300 transform hover:-translate-y-2 cursor-pointer group text-center space-y-4 glow-effect flex flex-col items-center justify-center">
+                <div data-brand="${escapeHtmlAttr(brand)}" onclick="selectTelefoniaBrand(this.dataset.brand)" class="glass-card rounded-3xl p-6 sm:p-8 hover:border-cyan-500 transition-all duration-300 transform hover:-translate-y-2 cursor-pointer group text-center space-y-4 glow-effect flex flex-col items-center justify-center">
                     ${getBrandBadgeHtml(brand, true)}
                     <span class="inline-flex items-center text-xs font-bold text-cyan-400 group-hover:translate-x-1 transition pt-1">
                         Sfoglia Offerte <i class="fa-solid fa-arrow-right ml-1.5"></i>
@@ -1378,7 +1406,7 @@
 
             uniqueBrands.forEach(brand => {
                 const isActive = activeBrand.toLowerCase() === brand.toLowerCase();
-                html += `<button onclick="selectTelefoniaBrand('${brand.replace(/'/g, "\'")}')" class="px-4 py-2 rounded-xl text-xs font-bold transition shrink-0 ${isActive ? 'bg-cyan-500 text-slate-950 shadow-lg shadow-cyan-500/20' : 'bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700'}">${brand}</button>`;
+                html += `<button data-brand="${escapeHtmlAttr(brand)}" onclick="selectTelefoniaBrand(this.dataset.brand)" class="px-4 py-2 rounded-xl text-xs font-bold transition shrink-0 ${isActive ? 'bg-cyan-500 text-slate-950 shadow-lg shadow-cyan-500/20' : 'bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700'}">${brand}</button>`;
             });
 
             container.innerHTML = html;
@@ -1491,23 +1519,24 @@
             }
             container.innerHTML = items.map(item => {
                 const badgeInfo = getBadgeInfo(item);
-                
-                const cleanUrl = (item.pdfUrl || '').trim().toLowerCase();
-                const isImage = cleanUrl.endsWith('.jpg') || cleanUrl.endsWith('.jpeg') || cleanUrl.endsWith('.png') || cleanUrl.endsWith('.webp') || cleanUrl.endsWith('.gif') || cleanUrl.startsWith('data:image/');
-                const isVideo = cleanUrl.endsWith('.mp4') || cleanUrl.endsWith('.webm') || cleanUrl.endsWith('.ogg');
+                const rawUrl = (item.pdfUrl || '').trim();
+                const safeUrlAttr = escapeHtmlAttr(rawUrl);
+                const safeTitleAttr = escapeHtmlAttr(`${item.brand || ''} - ${item.title || ''}`);
+                const isImage = isImageUrl(rawUrl);
+                const isVideo = isVideoUrl(rawUrl);
 
                 let previewHtml = '';
                 if (isImage) {
                     previewHtml = `
-                        <div onclick="openPdfViewer('${item.pdfUrl}', '${item.brand.replace(/'/g, "\'")} - ${item.title.replace(/'/g, "\'")}')" class="my-3 w-full h-44 bg-slate-950/80 rounded-xl overflow-hidden border border-slate-800/80 flex items-center justify-center p-2 relative group-hover:border-cyan-500/40 transition cursor-pointer">
-                            <img src="${item.pdfUrl}" alt="${item.title}" class="max-w-full max-h-full object-contain drop-shadow-lg transition transform group-hover:scale-105">
+                        <div data-url="${safeUrlAttr}" data-title="${safeTitleAttr}" onclick="openPdfViewer(this.dataset.url, this.dataset.title)" class="my-3 w-full h-44 bg-slate-950/80 rounded-xl overflow-hidden border border-slate-800/80 flex items-center justify-center p-2 relative group-hover:border-cyan-500/40 transition cursor-pointer">
+                            <img src="${safeUrlAttr}" alt="${escapeHtmlAttr(item.title)}" class="max-w-full max-h-full object-contain drop-shadow-lg transition transform group-hover:scale-105">
                         </div>
                     `;
                 } else if (isVideo) {
                     previewHtml = `
-                        <div onclick="openPdfViewer('${item.pdfUrl}', '${item.brand.replace(/'/g, "\'")} - ${item.title.replace(/'/g, "\'")}')" class="my-3 w-full h-44 bg-slate-950/80 rounded-xl overflow-hidden border border-slate-800/80 flex items-center justify-center relative group-hover:border-cyan-500/40 transition cursor-pointer">
+                        <div data-url="${safeUrlAttr}" data-title="${safeTitleAttr}" onclick="openPdfViewer(this.dataset.url, this.dataset.title)" class="my-3 w-full h-44 bg-slate-950/80 rounded-xl overflow-hidden border border-slate-800/80 flex items-center justify-center relative group-hover:border-cyan-500/40 transition cursor-pointer">
                             <video autoplay muted loop playsinline class="w-full h-full object-cover">
-                                <source src="${item.pdfUrl}" type="video/mp4">
+                                <source src="${safeUrlAttr}" type="video/mp4">
                             </video>
                             <div class="absolute inset-0 bg-slate-950/30 flex items-center justify-center pointer-events-none">
                                 <div class="w-10 h-10 rounded-full bg-cyan-500/80 text-slate-950 flex items-center justify-center shadow-lg">
@@ -1518,7 +1547,7 @@
                     `;
                 } else {
                     previewHtml = `
-                        <div onclick="openPdfViewer('${item.pdfUrl}', '${item.brand.replace(/'/g, "\'")} - ${item.title.replace(/'/g, "\'")}')" class="my-3 w-full h-44 bg-gradient-to-br from-slate-900 to-slate-950 rounded-xl overflow-hidden border border-slate-800 flex flex-col items-center justify-center p-4 relative group-hover:border-cyan-500/40 transition shadow-inner cursor-pointer">
+                        <div data-url="${safeUrlAttr}" data-title="${safeTitleAttr}" onclick="openPdfViewer(this.dataset.url, this.dataset.title)" class="my-3 w-full h-44 bg-gradient-to-br from-slate-900 to-slate-950 rounded-xl overflow-hidden border border-slate-800 flex flex-col items-center justify-center p-4 relative group-hover:border-cyan-500/40 transition shadow-inner cursor-pointer">
                             <div class="absolute top-2.5 right-2.5 px-2 py-0.5 rounded bg-rose-500/20 text-rose-400 text-[10px] font-bold uppercase border border-rose-500/30">PDF Ufficiale</div>
                             <div class="w-12 h-14 bg-slate-800/90 rounded-lg border border-slate-700/80 flex flex-col items-center justify-center shadow-lg mb-2.5 group-hover:scale-105 transition">
                                 <i class="fa-solid fa-file-pdf text-2xl text-rose-500"></i>
@@ -1557,7 +1586,7 @@
                         </div>
                     </div>
                     <div class="pt-4 border-t border-slate-800/80 flex items-center justify-between gap-2">
-                        <button onclick="openPdfViewer('${item.pdfUrl}', '${item.brand.replace(/'/g, "\'")} - ${item.title.replace(/'/g, "\'")}')" class="flex-grow py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-cyan-500 hover:text-slate-950 text-slate-200 text-xs font-bold transition flex items-center justify-center gap-2">
+                        <button type="button" data-url="${safeUrlAttr}" data-title="${safeTitleAttr}" onclick="openPdfViewer(this.dataset.url, this.dataset.title)" class="flex-grow py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-cyan-500 hover:text-slate-950 text-slate-200 text-xs font-bold transition flex items-center justify-center gap-2">
                             <i class="fa-solid fa-file-invoice text-cyan-400"></i> Vedi Dettagli
                         </button>
                         <a href="https://wa.me/390810282087?text=${whatsAppMsg}" target="_blank" class="p-2.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500 text-emerald-400 hover:text-white transition shadow-md" title="Richiedi offerta su WhatsApp">
@@ -1650,32 +1679,38 @@ Mi ricontattate per accordarci sull'orario?`;
         }
 
         function openPdfViewer(url, title) {
+            const cleanTargetUrl = (url || '').trim();
             document.getElementById('modal-pdf-title').innerText = title || 'Prospetto Offerta';
-            document.getElementById('modal-pdf-download').href = url;
+            document.getElementById('modal-pdf-download').href = cleanTargetUrl || '#';
 
             const iframeEl = document.getElementById('modal-pdf-iframe');
             const imgEl = document.getElementById('modal-img-preview');
             const videoEl = document.getElementById('modal-video-preview');
             const videoSrcEl = document.getElementById('modal-video-source');
-
-            const cleanUrl = url.trim().toLowerCase();
-            const isImage = cleanUrl.endsWith('.jpg') || cleanUrl.endsWith('.jpeg') || cleanUrl.endsWith('.png') || cleanUrl.endsWith('.webp') || cleanUrl.endsWith('.gif') || cleanUrl.startsWith('data:image/');
-            const isVideo = cleanUrl.endsWith('.mp4') || cleanUrl.endsWith('.webm') || cleanUrl.endsWith('.ogg');
+            const errorEl = document.getElementById('modal-media-error');
 
             iframeEl.classList.add('hidden');
             imgEl.classList.add('hidden');
             videoEl.classList.add('hidden');
+            if (errorEl) errorEl.classList.add('hidden');
             videoEl.pause();
 
-            if (isImage) {
-                imgEl.src = url;
+            imgEl.onerror = function() {
+                imgEl.classList.add('hidden');
+                if (errorEl) errorEl.classList.remove('hidden');
+            };
+
+            if (!cleanTargetUrl) {
+                if (errorEl) errorEl.classList.remove('hidden');
+            } else if (isImageUrl(cleanTargetUrl)) {
+                imgEl.src = cleanTargetUrl;
                 imgEl.classList.remove('hidden');
-            } else if (isVideo) {
-                videoSrcEl.src = url;
+            } else if (isVideoUrl(cleanTargetUrl)) {
+                videoSrcEl.src = cleanTargetUrl;
                 videoEl.load();
                 videoEl.classList.remove('hidden');
             } else {
-                iframeEl.src = url;
+                iframeEl.src = cleanTargetUrl;
                 iframeEl.classList.remove('hidden');
             }
 
@@ -1686,6 +1721,8 @@ Mi ricontattate per accordarci sull'orario?`;
             document.getElementById('pdf-modal').classList.add('hidden');
             document.getElementById('modal-pdf-iframe').src = '';
             document.getElementById('modal-img-preview').src = '';
+            const errorEl = document.getElementById('modal-media-error');
+            if (errorEl) errorEl.classList.add('hidden');
             const videoEl = document.getElementById('modal-video-preview');
             videoEl.pause();
             document.getElementById('modal-video-source').src = '';
