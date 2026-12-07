@@ -217,44 +217,48 @@
     },
     {
       "id": 1793273088348,
+      "active": false,
       "brand": "iliad",
       "title": "Iliad BOX",
       "price": "a partire da €22,99 x sempre",
       "badge": "In Vigore",
-      "badgeColor": "bg-cyan-500/20 text-cyan-400 border-cyan-500/30",
+      "badgeColor": "bg-emerald-500/20 text-emerald-400 border-emerald-500/30",
       "details": "prezzo bloccato per sempre!!!",
       "expiryDate": "",
       "pdfUrl": "pdf/iliad/iliad_fibra.mp4"
     },
     {
       "id": 1793272620810,
+      "active": false,
       "brand": "iliad",
       "title": "Fibra Domotica",
       "price": "a partire da €23,99 /mese X sempre",
       "badge": "In Vigore",
-      "badgeColor": "bg-cyan-500/20 text-cyan-400 border-cyan-500/30",
+      "badgeColor": "bg-emerald-500/20 text-emerald-400 border-emerald-500/30",
       "details": "Fibra veloce e sim x domotica",
       "expiryDate": "2027-01-28",
       "pdfUrl": "pdf/iliad/iliad_domo.mp4"
     },
     {
       "id": 1793272143846,
+      "active": false,
       "brand": "iliad",
       "title": "Giga 150",
       "price": "€7,99 / mese",
       "badge": "In Vigore",
-      "badgeColor": "bg-cyan-500/20 text-cyan-400 border-cyan-500/30",
+      "badgeColor": "bg-emerald-500/20 text-emerald-400 border-emerald-500/30",
       "details": "150Gb minutie sms illimitati",
       "expiryDate": "",
       "pdfUrl": "pdf/iliad/iliad_giga150.mp4"
     },
     {
       "id": 1793272068421,
+      "active": false,
       "brand": "iliad",
       "title": "Giga Top in 5G",
       "price": "€9,99 /mese",
       "badge": "In Vigore",
-      "badgeColor": "bg-cyan-500/20 text-cyan-400 border-cyan-500/30",
+      "badgeColor": "bg-emerald-500/20 text-emerald-400 border-emerald-500/30",
       "details": "230Gb chiamate e sms illimitati in 5G",
       "expiryDate": "2026-10-29",
       "pdfUrl": "pdf/iliad/iliad_top.mp4"
@@ -362,16 +366,28 @@
   ],
   "energia": [
     {
-      "id": 1794830896324,
+      "id": 1796643071797,
+      "active": true,
+      "brand": "sinergy",
+      "title": "Promo Prezzo Variabile",
+      "price": "PUN+SPREAD / PDR +SPREAD",
+      "badge": "Novità Mese",
+      "badgeColor": "bg-rose-500/20 text-rose-300 border-rose-500/40 font-bold",
+      "details": "PUN+0.022 €/kWh - PDR+0,87 €/smc PVC a 10€/mese",
+      "expiryDate": "2026-12-31",
+      "pdfUrl": "pdf/lucegas/sinergy_fix1.png"
+    },
+    {
+      "id": 1796642920903,
       "active": true,
       "brand": "sinergy",
       "title": "Promo Prezzo Fisso",
-      "price": "0,178€/kWh / 0,88€/smc",
+      "price": "0,172 €/kWh / 0,87 €/smc",
       "badge": "Novità Mese",
-      "badgeColor": "bg-cyan-500/20 text-cyan-400 border-cyan-500/30",
-      "details": "PVC a 11€",
-      "expiryDate": "2026-11-07",
-      "pdfUrl": "pdf/lucegas/sinergy_fix.png"
+      "badgeColor": "bg-rose-500/20 text-rose-300 border-rose-500/40 font-bold",
+      "details": "PVC a 12€",
+      "expiryDate": "2026-12-31",
+      "pdfUrl": "pdf/lucegas/sinergy_fix1.png"
     },
     {
       "id": 1794049846014,
