@@ -370,12 +370,12 @@
       "active": true,
       "brand": "sinergy",
       "title": "Promo Prezzo Variabile",
-      "price": "PUN+SPREAD / PDR +SPREAD",
+      "price": "PUN+Spread / PDR+Spread",
       "badge": "Novità Mese",
       "badgeColor": "bg-rose-500/20 text-rose-300 border-rose-500/40 font-bold",
-      "details": "PUN+0.022 €/kWh - PDR+0,87 €/smc PVC a 10€/mese",
+      "details": "PUN+0.027 €/kWh - PDR+0,14 €/smc PVC a 10€/mese",
       "expiryDate": "2026-12-31",
-      "pdfUrl": "pdf/lucegas/sinergy_fix1.png"
+      "pdfUrl": "pdf/lucegas/sinergy_var.png"
     },
     {
       "id": 1796642920903,
@@ -387,7 +387,7 @@
       "badgeColor": "bg-rose-500/20 text-rose-300 border-rose-500/40 font-bold",
       "details": "PVC a 12€",
       "expiryDate": "2026-12-31",
-      "pdfUrl": "pdf/lucegas/sinergy_fix1.png"
+      "pdfUrl": "pdf/lucegas/sinergy_fix1.jpeg"
     },
     {
       "id": 1794049846014,
