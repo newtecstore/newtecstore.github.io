@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "07/12/2026",
+  "lastUpdated": "08/12/2026",
   "volantinoUrl": "pdf/volantino.pdf",
   "telefonia": [
     {
@@ -365,6 +365,30 @@
     }
   ],
   "energia": [
+    {
+      "id": 1796746435473,
+      "active": true,
+      "brand": "a2a",
+      "title": "Esclusiva2a Luce",
+      "price": "0,20909 €/kWh",
+      "badge": "In Vigore",
+      "badgeColor": "bg-emerald-500/20 text-emerald-400 border-emerald-500/30",
+      "details": "Offerta prezzo fisso/ Corrispettiv0 mensile €9,50",
+      "expiryDate": "",
+      "pdfUrl": "pdf/lucegas/a2a_lucef.png"
+    },
+    {
+      "id": 1796746422751,
+      "active": true,
+      "brand": "a2a",
+      "title": "Esclusiva2a Gas",
+      "price": "0,89€/msc",
+      "badge": "In Vigore",
+      "badgeColor": "bg-emerald-500/20 text-emerald-400 border-emerald-500/30",
+      "details": "Offerta prezzo fisso/ Corrispettiv0 mensile €9,50",
+      "expiryDate": "",
+      "pdfUrl": "pdf/lucegas/a2a_gasf.png"
+    },
     {
       "id": 1796646401438,
       "active": true,
