@@ -3,6 +3,18 @@
   "volantinoUrl": "pdf/volantino.pdf",
   "telefonia": [
     {
+      "id": 1796749515939,
+      "active": true,
+      "brand": "iren",
+      "title": "Revolution salute Gas",
+      "price": "0,853 €/smc",
+      "badge": "In Vigore",
+      "badgeColor": "bg-emerald-500/20 text-emerald-400 border-emerald-500/30",
+      "details": "Offerta a prezzo fisso PVC €13,50",
+      "expiryDate": "",
+      "pdfUrl": "pdf/lucegas/iren_gasf.png"
+    },
+    {
       "id": 1796636774917,
       "active": true,
       "brand": "iliad",
@@ -365,6 +377,30 @@
     }
   ],
   "energia": [
+    {
+      "id": 1796749434139,
+      "active": true,
+      "brand": "iren",
+      "title": "Revolution Salute Luce (Copia)",
+      "price": "0,2271€/kWh",
+      "badge": "In Vigore",
+      "badgeColor": "bg-emerald-500/20 text-emerald-400 border-emerald-500/30",
+      "details": "Prezo Fisso PVC €13,77",
+      "expiryDate": "",
+      "pdfUrl": "pdf/lucegas/iren_lucef.png"
+    },
+    {
+      "id": 1796749422595,
+      "active": true,
+      "brand": "iren",
+      "title": "Revolution Salute Luce",
+      "price": "0,2271€/kWh",
+      "badge": "In Vigore",
+      "badgeColor": "bg-emerald-500/20 text-emerald-400 border-emerald-500/30",
+      "details": "Prezo Fisso PVC €13,77",
+      "expiryDate": "",
+      "pdfUrl": "pdf/lucegas/iren_lucef.png"
+    },
     {
       "id": 1796746435473,
       "active": true,
