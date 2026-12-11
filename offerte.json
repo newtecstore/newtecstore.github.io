@@ -1,7 +1,19 @@
 {
-  "lastUpdated": "08/12/2026",
+  "lastUpdated": "11/12/2026",
   "volantinoUrl": "pdf/volantino.pdf",
   "telefonia": [
+    {
+      "id": 1796979860767,
+      "active": true,
+      "brand": "ho mobile",
+      "title": "HO 100GB in 5G",
+      "price": "5,95€ /mese",
+      "badge": "Novità Mese",
+      "badgeColor": "bg-rose-500/20 text-rose-300 border-rose-500/40 font-bold",
+      "details": "A volte ritornano! Offerta valida solo in MNP!!!!",
+      "expiryDate": "2027-01-17",
+      "pdfUrl": "pdf/ho/ho_5,95.jpeg"
+    },
     {
       "id": 1796636774917,
       "active": true,
@@ -61,18 +73,6 @@
       "details": "fino a 400GB in 5G da iliad ed altri virtuali",
       "expiryDate": "",
       "pdfUrl": "pdf/tim/tim_dicv.jpeg"
-    },
-    {
-      "id": 1795113452603,
-      "active": true,
-      "brand": "ho mobile",
-      "title": "ho che Black friday!",
-      "price": "5,95€ /mese",
-      "badge": "Novità Mese",
-      "badgeColor": "bg-cyan-500/20 text-cyan-400 border-cyan-500/30",
-      "details": "1 mese in OMAGGIO!!!",
-      "expiryDate": "2026-11-30",
-      "pdfUrl": "pdf/ho/ho_bf.jpg"
     },
     {
       "id": 1794853435138,
