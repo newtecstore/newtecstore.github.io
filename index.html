@@ -626,11 +626,12 @@
                 </div>
 
                 <!-- GRIGLIA ARTICOLI 3D (Si popola automaticamente appena inserisci prodotti dal Pannello Gestore) -->
-                <div id="stampa3d-catalog-wrapper" class="hidden space-y-4">
-                    <div class="flex items-center justify-between">
+                <div id="stampa3d-catalog-wrapper" class="hidden space-y-5">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                         <h3 class="text-xl font-bold text-white flex items-center gap-2">
-                            <i class="fa-solid fa-cubes text-indigo-400"></i> Disponibili Ora in Store
+                            <i class="fa-solid fa-cubes text-indigo-400"></i> Catalogo Stampa 3D
                         </h3>
+                        <div class="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none" id="stampa3d-status-filters"></div>
                     </div>
                     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="grid-stampa3d"></div>
                 </div>
@@ -952,29 +953,36 @@
         </div>
     </div>
 
-    <!-- MODALE ANTEPRIMA DOCUMENTO/ALLEGATO -->
-    <div id="pdf-modal" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-2 sm:p-4">
+    <!-- MODALE ANTEPRIMA DOCUMENTO/GALLERIA ALLEGATI -->
+    <div id="pdf-modal" class="fixed inset-0 z-50 hidden bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-2 sm:p-4">
         <div class="bg-slate-900 border border-slate-700 w-full max-w-5xl h-[90vh] rounded-2xl flex flex-col overflow-hidden shadow-2xl">
-            <div class="p-4 bg-slate-800 border-b border-slate-700 flex items-center justify-between shrink-0">
-                <div class="flex items-center gap-3">
-                    <div class="w-8 h-8 rounded-lg bg-cyan-500/20 text-cyan-400 flex items-center justify-center">
-                        <i class="fa-solid fa-folder-open"></i>
+            <div class="p-4 bg-slate-800 border-b border-slate-700 flex items-center justify-between shrink-0 gap-3">
+                <div class="flex items-center gap-3 min-w-0">
+                    <div class="w-8 h-8 rounded-lg bg-cyan-500/20 text-cyan-400 flex items-center justify-center shrink-0">
+                        <i class="fa-solid fa-images"></i>
                     </div>
-                    <div>
-                        <h3 class="font-bold text-white text-base" id="modal-pdf-title">Prospetto / Allegato Offerta</h3>
-                        <p class="text-xs text-slate-400">Scheda Informativa Ufficiale</p>
+                    <div class="min-w-0">
+                        <div class="flex items-center gap-2">
+                            <h3 class="font-bold text-white text-base truncate" id="modal-pdf-title">Prospetto / Allegato Offerta</h3>
+                            <span id="modal-gallery-counter" class="hidden px-2 py-0.5 rounded-full bg-indigo-500/20 border border-indigo-500/40 text-indigo-300 text-[11px] font-extrabold shrink-0">1 / 1</span>
+                        </div>
+                        <p class="text-xs text-slate-400" id="modal-pdf-subtitle">Scheda Informativa & Galleria Dettagli</p>
                     </div>
                 </div>
-                <div class="flex items-center gap-2">
+                <div class="flex items-center gap-2 shrink-0">
                     <a id="modal-pdf-download" href="#" target="_blank" class="px-3 py-1.5 rounded-lg bg-cyan-500 text-slate-950 text-xs font-bold hover:bg-cyan-400 transition flex items-center gap-1.5">
-                        <i class="fa-solid fa-arrow-up-right-from-square"></i> Apri Esterno
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i> <span class="hidden sm:inline">Apri Esterno</span>
                     </a>
                     <button onclick="closePdfModal()" class="w-8 h-8 rounded-lg bg-slate-700 text-slate-300 hover:bg-rose-500 hover:text-white transition flex items-center justify-center">
                         <i class="fa-solid fa-xmark text-lg"></i>
                     </button>
                 </div>
             </div>
-            <div class="flex-grow bg-slate-950 relative flex items-center justify-center overflow-auto p-2">
+            <div id="modal-media-stage" class="flex-grow bg-slate-950 relative flex items-center justify-center overflow-auto p-2 select-none">
+                <button type="button" id="modal-gallery-prev" onclick="stepModalGallery(-1)" class="hidden absolute left-3 top-1/2 -translate-y-1/2 z-20 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-slate-900/90 hover:bg-cyan-500 text-white hover:text-slate-950 border border-slate-700 shadow-xl items-center justify-center transition" title="Foto precedente">
+                    <i class="fa-solid fa-chevron-left"></i>
+                </button>
+
                 <iframe id="modal-pdf-iframe" src="" class="w-full h-full border-none hidden"></iframe>
                 <img id="modal-img-preview" src="" alt="Anteprima Offerta" class="max-w-full max-h-full object-contain rounded-lg hidden shadow-2xl">
                 <video id="modal-video-preview" controls autoplay muted loop playsinline class="max-w-full max-h-full rounded-lg hidden shadow-2xl">
@@ -988,7 +996,13 @@
                     <p class="text-sm font-bold text-white">Impossibile caricare l'anteprima del file</p>
                     <p class="text-xs text-slate-400">Verifica il percorso allegato o usa il pulsante "Apri Esterno" in alto a destra.</p>
                 </div>
+
+                <button type="button" id="modal-gallery-next" onclick="stepModalGallery(1)" class="hidden absolute right-3 top-1/2 -translate-y-1/2 z-20 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-slate-900/90 hover:bg-cyan-500 text-white hover:text-slate-950 border border-slate-700 shadow-xl items-center justify-center transition" title="Foto successiva">
+                    <i class="fa-solid fa-chevron-right"></i>
+                </button>
             </div>
+            <!-- BARRA MINIATURE GALLERIA -->
+            <div id="modal-gallery-thumbs" class="hidden bg-slate-900 border-t border-slate-800 px-4 py-2.5 flex items-center justify-center gap-2.5 overflow-x-auto shrink-0"></div>
         </div>
     </div>
 
@@ -1123,9 +1137,11 @@
                         <div>
                             <label class="block text-xs font-medium text-slate-300 mb-1">Badge di Stato</label>
                             <select id="form-badge" class="w-full bg-slate-800 border border-slate-700 rounded-xl p-2.5 text-sm text-white focus:border-cyan-500 outline-none">
-                                <option value="In Vigore">🟢 In Vigore</option>
+                                <option value="In Vigore">🟢 In Vigore / Disponibile</option>
                                 <option value="Prorogata">🔵 Prorogata</option>
                                 <option value="Novità Mese">🔥 Novità Mese</option>
+                                <option value="In Arrivo">🟡 In Arrivo</option>
+                                <option value="Esaurito">🔴 Esaurito</option>
                                 <option value="Zero Anticipo">⭐ Zero Anticipo</option>
                                 <option value="Promo Speciale">⭐ Promo Speciale</option>
                             </select>
@@ -1135,8 +1151,8 @@
                             <input type="date" id="form-expiry" class="w-full bg-slate-800 border border-slate-700 rounded-xl p-2.5 text-sm text-white focus:border-cyan-500 outline-none">
                         </div>
                         <div>
-                            <label class="block text-xs font-medium text-slate-300 mb-1">Percorso Allegato (PDF, JPG, MP4)</label>
-                            <input type="text" id="form-pdf" placeholder="es. pdf/tim.pdf o img/promo.jpg" required class="w-full bg-slate-800 border border-slate-700 rounded-xl p-2.5 text-sm text-white focus:border-cyan-500 outline-none">
+                            <label class="block text-xs font-medium text-slate-300 mb-1">Foto / Video / PDF (più file separati da virgola)</label>
+                            <input type="text" id="form-pdf" placeholder="es. img/lato1.jpg, img/lato2.jpg o pdf/tim.pdf" required class="w-full bg-slate-800 border border-slate-700 rounded-xl p-2.5 text-sm text-white focus:border-cyan-500 outline-none">
                         </div>
                     </div>
 
@@ -1160,7 +1176,7 @@
     <script>
         const ADMIN_PIN = "1976";
         // La versione del sito dipende esclusivamente dagli aggiornamenti di questo file index.html
-        const SITE_VERSION = "2.0";
+        const SITE_VERSION = "2.1";
 
         const ALL_CATEGORIES = ['telefonia', 'energia', 'rateizzi', 'noleggio', 'contanti', 'accessori', 'stampa3d'];
         const CATEGORY_LABELS = {
@@ -1211,6 +1227,14 @@
                 .replace(/</g, '&lt;')
                 .replace(/>/g, '&gt;')
                 .replace(/\r?\n/g, ' ');
+        }
+
+        function parseMediaUrls(rawUrl) {
+            if (!rawUrl) return [];
+            const str = String(rawUrl).trim();
+            if (!str) return [];
+            if (str.startsWith('data:')) return [str];
+            return str.split(',').map(s => s.trim()).filter(Boolean);
         }
 
         function isImageUrl(url) {
@@ -1293,6 +1317,12 @@
 
         function getBadgeStyleByName(badgeName) {
             const b = (badgeName || '').trim().toLowerCase();
+            if (b.includes('esaurit')) {
+                return 'bg-rose-600/25 text-rose-300 border-rose-500/50 font-extrabold uppercase tracking-wide';
+            }
+            if (b.includes('arrivo')) {
+                return 'bg-amber-500/25 text-amber-300 border-amber-500/50 font-extrabold uppercase tracking-wide';
+            }
             if (b.includes('prorogat')) {
                 return 'bg-sky-500/20 text-sky-300 border-sky-500/40 font-bold';
             }
@@ -1716,20 +1746,59 @@
             }
         }
 
+        let activeStampa3dFilter = 'all';
+
+        function setStampa3dFilter(filterKey) {
+            activeStampa3dFilter = filterKey;
+            renderStampa3dSection();
+        }
+
+        function renderStampa3dSection() {
+            const activeStampa3d = (currentData.stampa3d || []).filter(i => i.active !== false);
+            const stampa3dWrapper = document.getElementById('stampa3d-catalog-wrapper');
+            if (!stampa3dWrapper) return;
+
+            if (activeStampa3d.length === 0) {
+                stampa3dWrapper.classList.add('hidden');
+                return;
+            }
+
+            stampa3dWrapper.classList.remove('hidden');
+
+            const filtersContainer = document.getElementById('stampa3d-status-filters');
+            if (filtersContainer) {
+                const options = [
+                    { key: 'all', label: `Tutti (${activeStampa3d.length})` },
+                    { key: 'disponibili', label: 'Disponibili Ora' },
+                    { key: 'arrivo', label: 'In Arrivo' },
+                    { key: 'esauriti', label: 'Esauriti / Su Ordinazione' }
+                ];
+                filtersContainer.innerHTML = options.map(opt => {
+                    const isAct = activeStampa3dFilter === opt.key;
+                    const cls = isAct
+                        ? 'bg-indigo-500 text-white shadow-lg shadow-indigo-500/25'
+                        : 'bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700';
+                    return `<button type="button" onclick="setStampa3dFilter('${opt.key}')" class="px-3.5 py-1.5 rounded-xl text-xs font-bold transition shrink-0 ${cls}">${opt.label}</button>`;
+                }).join('');
+            }
+
+            const filtered = activeStampa3d.filter(item => {
+                const b = (item.badge || '').trim().toLowerCase();
+                const isEsaurito = b.includes('esaurit');
+                const isInArrivo = b.includes('arrivo');
+                if (activeStampa3dFilter === 'disponibili') return !isEsaurito && !isInArrivo;
+                if (activeStampa3dFilter === 'arrivo') return isInArrivo;
+                if (activeStampa3dFilter === 'esauriti') return isEsaurito;
+                return true;
+            });
+
+            renderGrid('stampa3d', filtered, 'grid-stampa3d');
+        }
+
         function renderAllGrids() {
             renderTelefoniaBrandCards();
             applyEnergiaFilters();
-
-            const activeStampa3d = (currentData.stampa3d || []).filter(i => i.active !== false);
-            const stampa3dWrapper = document.getElementById('stampa3d-catalog-wrapper');
-            if (stampa3dWrapper) {
-                if (activeStampa3d.length > 0) {
-                    stampa3dWrapper.classList.remove('hidden');
-                    renderGrid('stampa3d', activeStampa3d, 'grid-stampa3d');
-                } else {
-                    stampa3dWrapper.classList.add('hidden');
-                }
-            }
+            renderStampa3dSection();
         }
 
         function getEnergiaVisualMeta(item) {
@@ -1820,37 +1889,80 @@
             container.innerHTML = items.map(item => {
                 const badgeInfo = getBadgeInfo(item);
                 const rawUrl = (item.pdfUrl || '').trim();
-                const safeUrlAttr = escapeHtmlAttr(rawUrl);
+                const mediaList = parseMediaUrls(rawUrl);
+                const primaryUrl = mediaList[0] || '';
+                const hasGallery = mediaList.length > 1;
+                const safeAllUrlsAttr = escapeHtmlAttr(rawUrl);
+                const safePrimaryUrlAttr = escapeHtmlAttr(primaryUrl);
                 const safeTitleAttr = escapeHtmlAttr(`${item.brand || ''} - ${item.title || ''}`);
-                const isImage = isImageUrl(rawUrl);
-                const isVideo = isVideoUrl(rawUrl);
+                const isImage = isImageUrl(primaryUrl);
+                const isVideo = isVideoUrl(primaryUrl);
                 const isEnergiaItem = category === 'energia' || gridId === 'grid-energia';
                 const energiaMeta = isEnergiaItem ? getEnergiaVisualMeta(item) : null;
+
+                const rawBadgeLower = (item.badge || '').trim().toLowerCase();
+                const isEsaurito = rawBadgeLower.includes('esaurit');
+                const isInArrivo = rawBadgeLower.includes('arrivo');
+
+                const galleryCountBadge = hasGallery
+                    ? `<span class="absolute top-2.5 right-2.5 z-10 px-2.5 py-1 rounded-full bg-slate-900/90 border border-indigo-400/50 text-indigo-300 text-[10px] font-extrabold flex items-center gap-1 shadow-lg"><i class="fa-solid fa-images"></i> ${mediaList.length} foto</span>`
+                    : '';
+
+                const soldOutOverlay = isEsaurito
+                    ? `<div class="absolute inset-0 bg-slate-950/45 flex items-center justify-center pointer-events-none"><span class="px-3 py-1 rounded-lg bg-rose-600/95 text-white text-xs font-black uppercase tracking-widest shadow-lg border border-rose-400/50 -rotate-3">Esaurito</span></div>`
+                    : '';
+
+                const thumbsStripHtml = hasGallery ? `
+                    <div class="flex items-center gap-1.5 mb-2 overflow-x-auto pb-1 scrollbar-none">
+                        ${mediaList.map((mUrl, mIdx) => {
+                            const safeThumbAttr = escapeHtmlAttr(mUrl);
+                            if (isImageUrl(mUrl)) {
+                                return `<button type="button" data-url="${safeAllUrlsAttr}" data-title="${safeTitleAttr}" data-idx="${mIdx}" onclick="openPdfViewer(this.dataset.url, this.dataset.title, Number(this.dataset.idx))" class="w-11 h-11 rounded-lg bg-slate-950 border ${mIdx === 0 ? 'border-indigo-400' : 'border-slate-800 hover:border-cyan-400'} overflow-hidden p-0.5 shrink-0 transition" title="Vista ${mIdx + 1}">
+                                    <img src="${safeThumbAttr}" alt="Dettaglio ${mIdx + 1}" class="w-full h-full object-cover rounded">
+                                </button>`;
+                            } else if (isVideoUrl(mUrl)) {
+                                return `<button type="button" data-url="${safeAllUrlsAttr}" data-title="${safeTitleAttr}" data-idx="${mIdx}" onclick="openPdfViewer(this.dataset.url, this.dataset.title, Number(this.dataset.idx))" class="w-11 h-11 rounded-lg bg-slate-950 border border-slate-800 hover:border-cyan-400 flex items-center justify-center text-cyan-400 shrink-0 transition" title="Video ${mIdx + 1}">
+                                    <i class="fa-solid fa-play text-xs"></i>
+                                </button>`;
+                            } else {
+                                return `<button type="button" data-url="${safeAllUrlsAttr}" data-title="${safeTitleAttr}" data-idx="${mIdx}" onclick="openPdfViewer(this.dataset.url, this.dataset.title, Number(this.dataset.idx))" class="w-11 h-11 rounded-lg bg-slate-950 border border-slate-800 hover:border-cyan-400 flex items-center justify-center text-rose-400 shrink-0 transition" title="Allegato ${mIdx + 1}">
+                                    <i class="fa-solid fa-file-pdf text-xs"></i>
+                                </button>`;
+                            }
+                        }).join('')}
+                    </div>
+                ` : '';
 
                 let previewHtml = '';
                 if (isImage) {
                     previewHtml = `
-                        <div data-url="${safeUrlAttr}" data-title="${safeTitleAttr}" onclick="openPdfViewer(this.dataset.url, this.dataset.title)" class="my-3 w-full h-44 bg-slate-950/80 rounded-xl overflow-hidden border border-slate-800/80 flex items-center justify-center p-2 relative group-hover:border-cyan-500/40 transition cursor-pointer">
-                            <img src="${safeUrlAttr}" alt="${escapeHtmlAttr(item.title)}" class="max-w-full max-h-full object-contain drop-shadow-lg transition transform group-hover:scale-105">
+                        <div data-url="${safeAllUrlsAttr}" data-title="${safeTitleAttr}" onclick="openPdfViewer(this.dataset.url, this.dataset.title, 0)" class="my-3 w-full h-44 bg-slate-950/80 rounded-xl overflow-hidden border border-slate-800/80 flex items-center justify-center p-2 relative group-hover:border-cyan-500/40 transition cursor-pointer">
+                            ${galleryCountBadge}
+                            <img src="${safePrimaryUrlAttr}" alt="${escapeHtmlAttr(item.title)}" class="max-w-full max-h-full object-contain drop-shadow-lg transition transform group-hover:scale-105 ${isEsaurito ? 'opacity-75 grayscale-[30%]' : ''}">
+                            ${soldOutOverlay}
                         </div>
+                        ${thumbsStripHtml}
                     `;
                 } else if (isVideo) {
                     previewHtml = `
-                        <div data-url="${safeUrlAttr}" data-title="${safeTitleAttr}" onclick="openPdfViewer(this.dataset.url, this.dataset.title)" class="my-3 w-full h-44 bg-slate-950/80 rounded-xl overflow-hidden border border-slate-800/80 flex items-center justify-center relative group-hover:border-cyan-500/40 transition cursor-pointer">
+                        <div data-url="${safeAllUrlsAttr}" data-title="${safeTitleAttr}" onclick="openPdfViewer(this.dataset.url, this.dataset.title, 0)" class="my-3 w-full h-44 bg-slate-950/80 rounded-xl overflow-hidden border border-slate-800/80 flex items-center justify-center relative group-hover:border-cyan-500/40 transition cursor-pointer">
+                            ${galleryCountBadge}
                             <video autoplay muted loop playsinline class="w-full h-full object-cover">
-                                <source src="${safeUrlAttr}" type="video/mp4">
+                                <source src="${safePrimaryUrlAttr}" type="video/mp4">
                             </video>
                             <div class="absolute inset-0 bg-slate-950/30 flex items-center justify-center pointer-events-none">
                                 <div class="w-10 h-10 rounded-full bg-cyan-500/80 text-slate-950 flex items-center justify-center shadow-lg">
                                     <i class="fa-solid fa-play ml-0.5 text-sm"></i>
                                 </div>
                             </div>
+                            ${soldOutOverlay}
                         </div>
+                        ${thumbsStripHtml}
                     `;
                 } else {
                     previewHtml = `
-                        <div data-url="${safeUrlAttr}" data-title="${safeTitleAttr}" onclick="openPdfViewer(this.dataset.url, this.dataset.title)" class="my-3 w-full h-44 bg-gradient-to-br from-slate-900 to-slate-950 rounded-xl overflow-hidden border border-slate-800 flex flex-col items-center justify-center p-4 relative group-hover:border-cyan-500/40 transition shadow-inner cursor-pointer">
-                            <div class="absolute top-2.5 right-2.5 px-2 py-0.5 rounded bg-rose-500/20 text-rose-400 text-[10px] font-bold uppercase border border-rose-500/30">PDF Ufficiale</div>
+                        <div data-url="${safeAllUrlsAttr}" data-title="${safeTitleAttr}" onclick="openPdfViewer(this.dataset.url, this.dataset.title, 0)" class="my-3 w-full h-44 bg-gradient-to-br from-slate-900 to-slate-950 rounded-xl overflow-hidden border border-slate-800 flex flex-col items-center justify-center p-4 relative group-hover:border-cyan-500/40 transition shadow-inner cursor-pointer">
+                            <div class="absolute top-2.5 right-2.5 px-2 py-0.5 rounded bg-rose-500/20 text-rose-400 text-[10px] font-bold uppercase border border-rose-500/30">${hasGallery ? `${mediaList.length} Allegati` : 'PDF Ufficiale'}</div>
                             <div class="w-12 h-14 bg-slate-800/90 rounded-lg border border-slate-700/80 flex flex-col items-center justify-center shadow-lg mb-2.5 group-hover:scale-105 transition">
                                 <i class="fa-solid fa-file-pdf text-2xl text-rose-500"></i>
                             </div>
@@ -1859,13 +1971,59 @@
                                 <i class="fa-solid fa-eye text-xs"></i> Clicca per visualizzare il prospetto
                             </span>
                         </div>
+                        ${thumbsStripHtml}
                     `;
                 }
 
-                const whatsAppMsg = encodeURIComponent(`Ciao NewTecStore, vorrei bloccare o avere maggiori informazioni sull'offerta vista sul vostro sito: *${item.brand} - ${item.title}* (${item.price}). Mi ricontattate?`);
+                let rawWaText = `Ciao NewTecStore, vorrei bloccare o avere maggiori informazioni sull'offerta vista sul vostro sito: *${item.brand} - ${item.title}* (${item.price}). Mi ricontattate?`;
+                if (isEsaurito) {
+                    rawWaText = `Ciao NewTecStore, ho visto sul sito *${item.brand} - ${item.title}* (${item.price}) segnato come ESAURITO. È possibile prenotare una ristampa o sapere quando torna disponibile?`;
+                } else if (isInArrivo) {
+                    rawWaText = `Ciao NewTecStore, ho visto sul sito *${item.brand} - ${item.title}* (${item.price}) IN ARRIVO. Vorrei prenotarlo in anteprima!`;
+                }
+                const whatsAppMsg = encodeURIComponent(rawWaText);
+
+                const detailBtnLabel = hasGallery ? `Galleria (${mediaList.length})` : 'Vedi Dettagli';
+                const detailBtnIcon = hasGallery ? 'fa-images' : 'fa-file-invoice';
+
+                let actionButtonsHtml = '';
+                if (isEsaurito) {
+                    actionButtonsHtml = `
+                        <div class="flex items-center justify-between gap-2">
+                            <button type="button" data-url="${safeAllUrlsAttr}" data-title="${safeTitleAttr}" onclick="openPdfViewer(this.dataset.url, this.dataset.title, 0)" class="py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold transition flex items-center justify-center gap-1.5 shrink-0">
+                                <i class="fa-solid ${detailBtnIcon} text-cyan-400"></i> ${hasGallery ? `${mediaList.length} Foto` : 'Foto'}
+                            </button>
+                            <a href="https://wa.me/390810282087?text=${whatsAppMsg}" target="_blank" class="flex-grow py-2.5 px-3 rounded-xl bg-rose-500/20 hover:bg-rose-500 text-rose-300 hover:text-white border border-rose-500/40 text-xs font-bold transition flex items-center justify-center gap-1.5 shadow-md">
+                                <i class="fa-brands fa-whatsapp text-sm"></i> Prenota Ristampa
+                            </a>
+                        </div>
+                    `;
+                } else if (isInArrivo) {
+                    actionButtonsHtml = `
+                        <div class="flex items-center justify-between gap-2">
+                            <button type="button" data-url="${safeAllUrlsAttr}" data-title="${safeTitleAttr}" onclick="openPdfViewer(this.dataset.url, this.dataset.title, 0)" class="py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold transition flex items-center justify-center gap-1.5 shrink-0">
+                                <i class="fa-solid ${detailBtnIcon} text-cyan-400"></i> ${hasGallery ? `${mediaList.length} Foto` : 'Foto'}
+                            </button>
+                            <a href="https://wa.me/390810282087?text=${whatsAppMsg}" target="_blank" class="flex-grow py-2.5 px-3 rounded-xl bg-amber-500/20 hover:bg-amber-500 text-amber-300 hover:text-slate-950 border border-amber-500/40 text-xs font-bold transition flex items-center justify-center gap-1.5 shadow-md">
+                                <i class="fa-brands fa-whatsapp text-sm"></i> Blocca in Anteprima
+                            </a>
+                        </div>
+                    `;
+                } else {
+                    actionButtonsHtml = `
+                        <div class="flex items-center justify-between gap-2">
+                            <button type="button" data-url="${safeAllUrlsAttr}" data-title="${safeTitleAttr}" onclick="openPdfViewer(this.dataset.url, this.dataset.title, 0)" class="flex-grow py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-cyan-500 hover:text-slate-950 text-slate-200 text-xs font-bold transition flex items-center justify-center gap-2">
+                                <i class="fa-solid ${detailBtnIcon} text-cyan-400"></i> ${detailBtnLabel}
+                            </button>
+                            <a href="https://wa.me/390810282087?text=${whatsAppMsg}" target="_blank" class="p-2.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500 text-emerald-400 hover:text-white transition shadow-md" title="Richiedi offerta su WhatsApp">
+                                <i class="fa-brands fa-whatsapp text-base"></i>
+                            </a>
+                        </div>
+                    `;
+                }
 
                 return `
-                <div class="glass-card rounded-2xl p-6 flex flex-col justify-between border border-slate-800 hover:border-slate-700 transition-all duration-300">
+                <div class="glass-card rounded-2xl p-6 flex flex-col justify-between border ${isEsaurito ? 'border-rose-500/25' : isInArrivo ? 'border-amber-500/25' : 'border-slate-800 hover:border-slate-700'} transition-all duration-300">
                     <div>
                         <div class="flex items-center justify-between gap-3 mb-4">
                             <div class="flex items-center gap-3">
@@ -1875,7 +2033,7 @@
                                     <h4 class="font-bold text-lg text-white leading-snug">${item.title}</h4>
                                 </div>
                             </div>
-                            <span class="px-2.5 py-1 rounded-full text-[11px] font-bold border ${badgeInfo.color}">
+                            <span class="px-2.5 py-1 rounded-full text-[11px] font-bold border shrink-0 ${badgeInfo.color}">
                                 ${badgeInfo.text}
                             </span>
                         </div>
@@ -1885,19 +2043,12 @@
                         ${energiaMeta ? energiaMeta.tagsRow : ''}
 
                         <div class="my-3 p-3.5 rounded-xl bg-slate-900/80 border ${energiaMeta ? 'border-emerald-500/20' : 'border-slate-800'}">
-                            ${energiaMeta ? energiaMeta.priceHtml : `<div class="text-xl font-extrabold text-cyan-400">${item.price}</div>`}
+                            ${energiaMeta ? energiaMeta.priceHtml : `<div class="text-xl font-extrabold ${isEsaurito ? 'text-slate-400' : 'text-cyan-400'}">${item.price}</div>`}
                             <p class="text-xs text-slate-300 mt-2.5 leading-relaxed">${item.details}</p>
                         </div>
                     </div>
                     <div class="pt-4 border-t border-slate-800/80 space-y-2">
-                        <div class="flex items-center justify-between gap-2">
-                            <button type="button" data-url="${safeUrlAttr}" data-title="${safeTitleAttr}" onclick="openPdfViewer(this.dataset.url, this.dataset.title)" class="flex-grow py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-cyan-500 hover:text-slate-950 text-slate-200 text-xs font-bold transition flex items-center justify-center gap-2">
-                                <i class="fa-solid fa-file-invoice text-cyan-400"></i> Vedi Dettagli
-                            </button>
-                            <a href="https://wa.me/390810282087?text=${whatsAppMsg}" target="_blank" class="p-2.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500 text-emerald-400 hover:text-white transition shadow-md" title="Richiedi offerta su WhatsApp">
-                                <i class="fa-brands fa-whatsapp text-base"></i>
-                            </a>
-                        </div>
+                        ${actionButtonsHtml}
                         ${energiaMeta ? `
                         <button type="button" data-offer="${safeTitleAttr}" data-supply="${escapeHtmlAttr(energiaMeta.supplyLabel)}" onclick="vaiAdAnalisiBolletta(this.dataset.offer, this.dataset.supply)" class="w-full py-2 px-3 rounded-xl bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-300 border border-emerald-500/25 text-[11px] font-bold transition flex items-center justify-center gap-1.5">
                             <i class="fa-solid fa-scale-balanced text-emerald-400"></i> Confronta gratis con la tua bolletta
@@ -1991,9 +2142,11 @@ Mi ricontattate per accordarci sull'orario?`;
             if(downloadBtn) downloadBtn.href = url;
         }
 
-        function openPdfViewer(url, title) {
-            const cleanTargetUrl = (url || '').trim();
-            document.getElementById('modal-pdf-title').innerText = title || 'Prospetto Offerta';
+        let modalGalleryItems = [];
+        let modalGalleryIndex = 0;
+
+        function renderModalGallerySlide() {
+            const cleanTargetUrl = (modalGalleryItems[modalGalleryIndex] || '').trim();
             document.getElementById('modal-pdf-download').href = cleanTargetUrl || '#';
 
             const iframeEl = document.getElementById('modal-pdf-iframe');
@@ -2027,6 +2180,73 @@ Mi ricontattate per accordarci sull'orario?`;
                 iframeEl.classList.remove('hidden');
             }
 
+            const counterEl = document.getElementById('modal-gallery-counter');
+            const prevBtn = document.getElementById('modal-gallery-prev');
+            const nextBtn = document.getElementById('modal-gallery-next');
+            const thumbsEl = document.getElementById('modal-gallery-thumbs');
+
+            if (modalGalleryItems.length > 1) {
+                if (counterEl) {
+                    counterEl.innerText = `${modalGalleryIndex + 1} / ${modalGalleryItems.length}`;
+                    counterEl.classList.remove('hidden');
+                }
+                if (prevBtn) { prevBtn.classList.remove('hidden'); prevBtn.classList.add('flex'); }
+                if (nextBtn) { nextBtn.classList.remove('hidden'); nextBtn.classList.add('flex'); }
+                if (thumbsEl) {
+                    thumbsEl.classList.remove('hidden');
+                    thumbsEl.innerHTML = modalGalleryItems.map((mUrl, idx) => {
+                        const isSelected = idx === modalGalleryIndex;
+                        const activeRing = isSelected ? 'border-cyan-400 ring-2 ring-cyan-400/40 scale-105' : 'border-slate-700 opacity-70 hover:opacity-100';
+                        const safeM = escapeHtmlAttr(mUrl);
+                        if (isImageUrl(mUrl)) {
+                            return `<button type="button" onclick="goToModalGallerySlide(${idx})" class="w-14 h-14 rounded-xl bg-slate-950 border ${activeRing} overflow-hidden p-0.5 shrink-0 transition">
+                                <img src="${safeM}" alt="Vista ${idx + 1}" class="w-full h-full object-cover rounded-lg">
+                            </button>`;
+                        } else if (isVideoUrl(mUrl)) {
+                            return `<button type="button" onclick="goToModalGallerySlide(${idx})" class="w-14 h-14 rounded-xl bg-slate-950 border ${activeRing} flex flex-col items-center justify-center text-cyan-400 shrink-0 transition">
+                                <i class="fa-solid fa-play text-sm"></i>
+                                <span class="text-[9px] font-bold mt-0.5">Video</span>
+                            </button>`;
+                        } else {
+                            return `<button type="button" onclick="goToModalGallerySlide(${idx})" class="w-14 h-14 rounded-xl bg-slate-950 border ${activeRing} flex flex-col items-center justify-center text-rose-400 shrink-0 transition">
+                                <i class="fa-solid fa-file-pdf text-sm"></i>
+                                <span class="text-[9px] font-bold mt-0.5">PDF</span>
+                            </button>`;
+                        }
+                    }).join('');
+                }
+            } else {
+                if (counterEl) counterEl.classList.add('hidden');
+                if (prevBtn) { prevBtn.classList.add('hidden'); prevBtn.classList.remove('flex'); }
+                if (nextBtn) { nextBtn.classList.add('hidden'); nextBtn.classList.remove('flex'); }
+                if (thumbsEl) { thumbsEl.classList.add('hidden'); thumbsEl.innerHTML = ''; }
+            }
+        }
+
+        function goToModalGallerySlide(index) {
+            if (!modalGalleryItems.length) return;
+            modalGalleryIndex = (index + modalGalleryItems.length) % modalGalleryItems.length;
+            renderModalGallerySlide();
+        }
+
+        function stepModalGallery(delta) {
+            goToModalGallerySlide(modalGalleryIndex + delta);
+        }
+
+        function openPdfViewer(url, title, startIndex = 0) {
+            const parsedList = parseMediaUrls(url);
+            modalGalleryItems = parsedList.length > 0 ? parsedList : [(url || '').trim()].filter(Boolean);
+            modalGalleryIndex = Math.max(0, Math.min(startIndex || 0, Math.max(0, modalGalleryItems.length - 1)));
+
+            document.getElementById('modal-pdf-title').innerText = title || 'Prospetto Offerta';
+            const subEl = document.getElementById('modal-pdf-subtitle');
+            if (subEl) {
+                subEl.innerText = modalGalleryItems.length > 1
+                    ? `Galleria Dettagli (${modalGalleryItems.length} scatti / allegati)`
+                    : 'Scheda Informativa Ufficiale';
+            }
+
+            renderModalGallerySlide();
             document.getElementById('pdf-modal').classList.remove('hidden');
         }
 
@@ -2039,6 +2259,34 @@ Mi ricontattate per accordarci sull'orario?`;
             const videoEl = document.getElementById('modal-video-preview');
             videoEl.pause();
             document.getElementById('modal-video-source').src = '';
+            modalGalleryItems = [];
+            modalGalleryIndex = 0;
+        }
+
+        // Navigazione da tastiera e swipe su smartphone nella galleria modale
+        document.addEventListener('keydown', function(e) {
+            const pdfModal = document.getElementById('pdf-modal');
+            if (!pdfModal || pdfModal.classList.contains('hidden')) return;
+            if (e.key === 'Escape') closePdfModal();
+            else if (e.key === 'ArrowRight' && modalGalleryItems.length > 1) stepModalGallery(1);
+            else if (e.key === 'ArrowLeft' && modalGalleryItems.length > 1) stepModalGallery(-1);
+        });
+
+        let touchStartX = 0;
+        const modalStageEl = document.getElementById('modal-media-stage');
+        if (modalStageEl) {
+            modalStageEl.addEventListener('touchstart', (e) => {
+                if (e.changedTouches && e.changedTouches.length) touchStartX = e.changedTouches[0].screenX;
+            }, { passive: true });
+            modalStageEl.addEventListener('touchend', (e) => {
+                if (!modalGalleryItems || modalGalleryItems.length <= 1) return;
+                if (e.changedTouches && e.changedTouches.length) {
+                    const diffX = e.changedTouches[0].screenX - touchStartX;
+                    if (Math.abs(diffX) > 45) {
+                        stepModalGallery(diffX < 0 ? 1 : -1);
+                    }
+                }
+            }, { passive: true });
         }
 
         function openPrivacyModal() { document.getElementById('privacy-modal').classList.remove('hidden'); }
