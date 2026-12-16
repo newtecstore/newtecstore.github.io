@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "11/12/2026",
+  "lastUpdated": "16/12/2026",
   "volantinoUrl": "pdf/volantino.pdf",
   "telefonia": [
     {
@@ -686,5 +686,18 @@
       "pdfUrl": "pdf/accessori.pdf"
     }
   ],
-  "stampa3d": []
+  "stampa3d": [
+    {
+      "id": 1797411589317,
+      "active": true,
+      "brand": "Stampe 3D",
+      "title": "Statuina 3D Freddie Mercury –(altezza 40cm)",
+      "price": "50€ /Promo lancio",
+      "badge": "Novità Mese",
+      "badgeColor": "bg-rose-500/20 text-rose-300 border-rose-500/40 font-bold",
+      "details": "Altezza: ~30 cm (pronta per esposizione su scrivania o vetrina)",
+      "expiryDate": "",
+      "pdfUrl": "pdf/3d/freddie.jpeg"
+    }
+  ]
 }
