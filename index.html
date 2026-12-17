@@ -1150,9 +1150,21 @@
                             <label class="block text-xs font-medium text-slate-300 mb-1">Data Scadenza (Opzionale)</label>
                             <input type="date" id="form-expiry" class="w-full bg-slate-800 border border-slate-700 rounded-xl p-2.5 text-sm text-white focus:border-cyan-500 outline-none">
                         </div>
-                        <div>
-                            <label class="block text-xs font-medium text-slate-300 mb-1">Foto / Video / PDF (più file separati da virgola)</label>
-                            <input type="text" id="form-pdf" placeholder="es. img/lato1.jpg, img/lato2.jpg o pdf/tim.pdf" required class="w-full bg-slate-800 border border-slate-700 rounded-xl p-2.5 text-sm text-white focus:border-cyan-500 outline-none">
+                        <div class="space-y-2">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <label class="block text-xs font-medium text-slate-300">Foto / Video / PDF (più file separati da virgola)</label>
+                                <div class="flex items-center gap-1.5">
+                                    <button type="button" onclick="insertFolderPrefix('3d/')" class="px-2 py-0.5 rounded-md bg-indigo-500/15 hover:bg-indigo-500/30 text-indigo-300 border border-indigo-500/30 text-[10px] font-bold transition">+ 3d/</button>
+                                    <button type="button" onclick="insertFolderPrefix('img/')" class="px-2 py-0.5 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 text-[10px] font-bold transition">+ img/</button>
+                                    <button type="button" onclick="insertFolderPrefix('pdf/')" class="px-2 py-0.5 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 text-[10px] font-bold transition">+ pdf/</button>
+                                    <button type="button" onclick="document.getElementById('form-file-picker').click()" class="px-2.5 py-1 rounded-lg bg-cyan-500/20 hover:bg-cyan-500 text-cyan-300 hover:text-slate-950 border border-cyan-500/40 text-[11px] font-bold transition flex items-center gap-1">
+                                        <i class="fa-solid fa-folder-plus"></i> Scegli File
+                                    </button>
+                                    <input type="file" id="form-file-picker" multiple accept="image/*,video/mp4,video/webm,application/pdf" onchange="handleFormFileSelection(event)" class="hidden">
+                                </div>
+                            </div>
+                            <input type="text" id="form-pdf" placeholder="es. 3d/freddie_1.jpg, 3d/freddie_2.jpg oppure usa Scegli File" required class="w-full bg-slate-800 border border-slate-700 rounded-xl p-2.5 text-sm text-white focus:border-cyan-500 outline-none">
+                            <div id="form-media-chips" class="flex flex-wrap gap-1.5 pt-0.5"></div>
                         </div>
                     </div>
 
@@ -1176,7 +1188,7 @@
     <script>
         const ADMIN_PIN = "1976";
         // La versione del sito dipende esclusivamente dagli aggiornamenti di questo file index.html
-        const SITE_VERSION = "2.1";
+        const SITE_VERSION = "2.3";
 
         const ALL_CATEGORIES = ['telefonia', 'energia', 'rateizzi', 'noleggio', 'contanti', 'accessori', 'stampa3d'];
         const CATEGORY_LABELS = {
@@ -2513,6 +2525,7 @@ Mi ricontattate per accordarci sull'orario?`;
             document.getElementById('form-badge').value = item.badge || 'In Vigore';
             document.getElementById('form-expiry').value = item.expiryDate || '';
             document.getElementById('form-pdf').value = item.pdfUrl;
+            renderFormMediaChips();
 
             document.getElementById('form-section-title').innerHTML = `<i class="fa-solid fa-pen-to-square text-cyan-400"></i> Modifica Offerta in Corso`;
             document.getElementById('form-submit-btn').innerHTML = `<i class="fa-solid fa-check mr-1"></i> Salva Modifiche`;
@@ -2598,10 +2611,120 @@ Mi ricontattate per accordarci sull'orario?`;
             alert('Modifica salvata! Ora clicca su "Scarica offerte.json" nel pannello e caricalo su GitHub.');
         }
 
+        function getDefaultFolderForCategory() {
+            const cat = document.getElementById('form-category')?.value || '';
+            if (cat === 'stampa3d') return '3d/';
+            if (cat === 'energia' || cat === 'telefonia') return 'pdf/';
+            return 'img/';
+        }
+
+        function insertFolderPrefix(prefix) {
+            const input = document.getElementById('form-pdf');
+            if (!input) return;
+            const cur = input.value.trim();
+            if (!cur) {
+                input.value = prefix;
+            } else if (cur.endsWith(',')) {
+                input.value = `${cur} ${prefix}`;
+            } else {
+                input.value = `${cur}, ${prefix}`;
+            }
+            input.focus();
+            renderFormMediaChips();
+        }
+
+        function compressImageFileToDataUrl(file, maxSide = 960, quality = 0.78) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = (ev) => {
+                    const img = new Image();
+                    img.onload = () => {
+                        let w = img.width;
+                        let h = img.height;
+                        if (w > maxSide || h > maxSide) {
+                            if (w >= h) {
+                                h = Math.round((h * maxSide) / w);
+                                w = maxSide;
+                            } else {
+                                w = Math.round((w * maxSide) / h);
+                                h = maxSide;
+                            }
+                        }
+                        const canvas = document.createElement('canvas');
+                        canvas.width = w;
+                        canvas.height = h;
+                        const ctx = canvas.getContext('2d');
+                        ctx.drawImage(img, 0, 0, w, h);
+                        resolve(canvas.toDataURL('image/jpeg', quality));
+                    };
+                    img.onerror = reject;
+                    img.src = ev.target.result;
+                };
+                reader.onerror = reject;
+                reader.readAsDataURL(file);
+            });
+        }
+
+        function handleFormFileSelection(event) {
+            const files = Array.from(event.target.files || []);
+            if (!files.length) return;
+
+            const input = document.getElementById('form-pdf');
+            const existing = parseMediaUrls(input.value);
+            const folder = getDefaultFolderForCategory();
+
+            for (const file of files) {
+                const pathEntry = `${folder}${file.name}`;
+                if (!existing.includes(pathEntry)) {
+                    existing.push(pathEntry);
+                }
+            }
+
+            input.value = existing.join(', ');
+            event.target.value = '';
+            renderFormMediaChips();
+        }
+
+        function removeFormMediaAt(idx) {
+            const input = document.getElementById('form-pdf');
+            if (!input) return;
+            const list = parseMediaUrls(input.value);
+            list.splice(idx, 1);
+            input.value = list.join(', ');
+            renderFormMediaChips();
+        }
+
+        function renderFormMediaChips() {
+            const chipsEl = document.getElementById('form-media-chips');
+            const input = document.getElementById('form-pdf');
+            if (!chipsEl || !input) return;
+
+            const list = parseMediaUrls(input.value);
+            if (list.length <= 1) {
+                chipsEl.innerHTML = '';
+                return;
+            }
+
+            chipsEl.innerHTML = list.map((entry, idx) => {
+                const isData = entry.startsWith('data:image/');
+                const label = isData ? `Foto allegata #${idx + 1}` : entry;
+                return `
+                    <span class="inline-flex items-center gap-1.5 px-2 py-1 rounded-lg bg-slate-950 border border-slate-700 text-[10px] text-slate-200 max-w-full">
+                        <span class="font-bold text-cyan-400">${idx + 1}.</span>
+                        <span class="truncate max-w-[160px]" title="${escapeHtmlAttr(label)}">${escapeHtmlAttr(label)}</span>
+                        <button type="button" onclick="removeFormMediaAt(${idx})" class="text-rose-400 hover:text-rose-200 font-bold" title="Rimuovi">
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
+                    </span>
+                `;
+            }).join('');
+        }
+
         function resetForm() {
             document.getElementById('offer-form').reset();
             document.getElementById('form-edit-id').value = '';
             document.getElementById('form-active').checked = true;
+            renderFormMediaChips();
             document.getElementById('form-section-title').innerHTML = `<i class="fa-solid fa-plus text-cyan-400"></i> Inserisci Nuova Promozione`;
             document.getElementById('form-submit-btn').innerHTML = `<i class="fa-solid fa-plus mr-1"></i> Aggiungi Nuova Offerta`;
         }
