@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "16/12/2026",
+  "lastUpdated": "18/12/2026",
   "volantinoUrl": "pdf/volantino.pdf",
   "telefonia": [
     {
@@ -688,16 +688,40 @@
   ],
   "stampa3d": [
     {
+      "id": 1797620497678,
+      "active": true,
+      "brand": "Stampe 3D",
+      "title": "Statuina 3D JOKER",
+      "price": "50€ /Promo lancio",
+      "badge": "In Arrivo",
+      "badgeColor": "bg-amber-500/25 text-amber-300 border-amber-500/50 font-extrabold uppercase tracking-wide",
+      "details": "direttamente da Gotham Altezza: ~30 cm (pronta per esposizione su scrivania o vetrina)",
+      "expiryDate": "",
+      "pdfUrl": "3d/, 3d/joker_c.jpeg"
+    },
+    {
+      "id": 1797620280326,
+      "active": true,
+      "brand": "Stampe 3D",
+      "title": "Statuina 3D Freddie Mercury –(altezza 40cm) (Copia)",
+      "price": "50€ /Promo lancio",
+      "badge": "Esaurito",
+      "badgeColor": "bg-rose-600/25 text-rose-300 border-rose-500/50 font-extrabold uppercase tracking-wide",
+      "details": "Altezza: ~40 cm (pronta per esposizione su scrivania o vetrina)",
+      "expiryDate": "",
+      "pdfUrl": "3d/, 3d/freddie_c.jpeg, 3d/freddie_1.jpeg, 3d/freddie_2.jpeg, 3d/freddie_3.jpeg, 3d/freddie_4.jpeg, 3d/freddie_5.jpeg"
+    },
+    {
       "id": 1797411589317,
       "active": true,
       "brand": "Stampe 3D",
-      "title": "Statuina 3D Freddie Mercury –(altezza 40cm)",
+      "title": "Statuina 3D HEISENBERG alias Walter White –(altezza 40cm)",
       "price": "50€ /Promo lancio",
-      "badge": "Novità Mese",
-      "badgeColor": "bg-rose-500/20 text-rose-300 border-rose-500/40 font-bold",
-      "details": "Altezza: ~30 cm (pronta per esposizione su scrivania o vetrina)",
+      "badge": "In Vigore",
+      "badgeColor": "bg-emerald-500/20 text-emerald-400 border-emerald-500/30",
+      "details": "Heisenberg -Braking Bad-altezza: ~40 cm (pronta per esposizione su scrivania o vetrina)",
       "expiryDate": "",
-      "pdfUrl": "pdf/3d/freddie.jpeg"
+      "pdfUrl": "3d/, 3d/heisenberg_c.jpeg, 3d/heisenberg_1.jpeg, 3d/heisenberg_2.jpeg, 3d/heisenberg_3.jpeg, 3d/heisenberg_4.jpeg, 3d/heisenberg_5.jpeg"
     }
   ]
 }
