@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "18/12/2026",
+  "lastUpdated": "19/12/2026",
   "volantinoUrl": "pdf/volantino.pdf",
   "telefonia": [
     {
@@ -687,6 +687,18 @@
     }
   ],
   "stampa3d": [
+    {
+      "id": 1797702680065,
+      "active": true,
+      "brand": "Stampe 3D",
+      "title": "Statuina 3D HARLEY QUINN",
+      "price": "50€ /Promo lancio",
+      "badge": "In Arrivo",
+      "badgeColor": "bg-amber-500/25 text-amber-300 border-amber-500/50 font-extrabold uppercase tracking-wide",
+      "details": "direttamente da Gotham Altezza: ~40 cm (pronta per esposizione su scrivania o vetrina)",
+      "expiryDate": "",
+      "pdfUrl": "3d/, 3d/harley.jpeg"
+    },
     {
       "id": 1797620497678,
       "active": true,
