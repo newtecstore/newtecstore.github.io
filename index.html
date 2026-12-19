@@ -942,7 +942,7 @@
                 <p>Il sito impiega unicamente cookie tecnici e memoria locale del browser indispensabili per il corretto funzionamento delle schermate.</p>
 
                 <h4 class="font-bold text-cyan-400 text-sm uppercase tracking-wider pt-2">5. Diritti dell'Utente</h4>
-                <p>Gli utenti hanno il diritto in qualsiasi momento di accedere ai propri personali, chiederne la rettifica, la cancellazione o la limitazione del trattamento scrivendo all'indirizzo email del Titolare.</p>
+                <p>Gli utenti hanno il diritto in qualsiasi momento di accedere ai propri dati personali, chiederne la rettifica, la cancellazione o la limitazione del trattamento scrivendo all'indirizzo email del Titolare.</p>
             </div>
 
             <div class="pt-4 border-t border-slate-800 flex justify-end">
@@ -1188,7 +1188,7 @@
     <script>
         const ADMIN_PIN = "1976";
         // La versione del sito dipende esclusivamente dagli aggiornamenti di questo file index.html
-        const SITE_VERSION = "2.3";
+        const SITE_VERSION = "2.4";
 
         const ALL_CATEGORIES = ['telefonia', 'energia', 'rateizzi', 'noleggio', 'contanti', 'accessori', 'stampa3d'];
         const CATEGORY_LABELS = {
@@ -1258,6 +1258,16 @@
             const cleanUrl = (url || '').trim().toLowerCase();
             return /\.(mp4|webm|ogg)(\?|#|$)/i.test(cleanUrl);
         }
+        // Sceglie la prima immagine o video valido come copertina, ignorando eventuali PDF messi per primi
+        function pickCoverMedia(mediaList) {
+            if (!Array.isArray(mediaList) || mediaList.length === 0) return { url: '', type: 'none', index: 0 };
+            const imgIdx = mediaList.findIndex(u => isImageUrl(u));
+            if (imgIdx !== -1) return { url: mediaList[imgIdx], type: 'image', index: imgIdx };
+            const vidIdx = mediaList.findIndex(u => isVideoUrl(u));
+            if (vidIdx !== -1) return { url: mediaList[vidIdx], type: 'video', index: vidIdx };
+            return { url: mediaList[0], type: 'pdf', index: 0 };
+        }
+
 
         window.addEventListener('DOMContentLoaded', () => {
             if (window.location.protocol === 'file:') {
@@ -1902,13 +1912,14 @@
                 const badgeInfo = getBadgeInfo(item);
                 const rawUrl = (item.pdfUrl || '').trim();
                 const mediaList = parseMediaUrls(rawUrl);
-                const primaryUrl = mediaList[0] || '';
+                const cover = pickCoverMedia(mediaList);
+                const primaryUrl = cover.url || '';
                 const hasGallery = mediaList.length > 1;
                 const safeAllUrlsAttr = escapeHtmlAttr(rawUrl);
                 const safePrimaryUrlAttr = escapeHtmlAttr(primaryUrl);
                 const safeTitleAttr = escapeHtmlAttr(`${item.brand || ''} - ${item.title || ''}`);
-                const isImage = isImageUrl(primaryUrl);
-                const isVideo = isVideoUrl(primaryUrl);
+                const isImage = cover.type === 'image';
+                const isVideo = cover.type === 'video';
                 const isEnergiaItem = category === 'energia' || gridId === 'grid-energia';
                 const energiaMeta = isEnergiaItem ? getEnergiaVisualMeta(item) : null;
 
@@ -1929,7 +1940,7 @@
                         ${mediaList.map((mUrl, mIdx) => {
                             const safeThumbAttr = escapeHtmlAttr(mUrl);
                             if (isImageUrl(mUrl)) {
-                                return `<button type="button" data-url="${safeAllUrlsAttr}" data-title="${safeTitleAttr}" data-idx="${mIdx}" onclick="openPdfViewer(this.dataset.url, this.dataset.title, Number(this.dataset.idx))" class="w-11 h-11 rounded-lg bg-slate-950 border ${mIdx === 0 ? 'border-indigo-400' : 'border-slate-800 hover:border-cyan-400'} overflow-hidden p-0.5 shrink-0 transition" title="Vista ${mIdx + 1}">
+                                return `<button type="button" data-url="${safeAllUrlsAttr}" data-title="${safeTitleAttr}" data-idx="${mIdx}" onclick="openPdfViewer(this.dataset.url, this.dataset.title, Number(this.dataset.idx))" class="w-11 h-11 rounded-lg bg-slate-950 border ${mIdx === cover.index ? 'border-indigo-400' : 'border-slate-800 hover:border-cyan-400'} overflow-hidden p-0.5 shrink-0 transition" title="Vista ${mIdx + 1}">
                                     <img src="${safeThumbAttr}" alt="Dettaglio ${mIdx + 1}" class="w-full h-full object-cover rounded">
                                 </button>`;
                             } else if (isVideoUrl(mUrl)) {
@@ -1948,16 +1959,16 @@
                 let previewHtml = '';
                 if (isImage) {
                     previewHtml = `
-                        <div data-url="${safeAllUrlsAttr}" data-title="${safeTitleAttr}" onclick="openPdfViewer(this.dataset.url, this.dataset.title, 0)" class="my-3 w-full h-44 bg-slate-950/80 rounded-xl overflow-hidden border border-slate-800/80 flex items-center justify-center p-2 relative group-hover:border-cyan-500/40 transition cursor-pointer">
+                        <div data-url="${safeAllUrlsAttr}" data-title="${safeTitleAttr}" data-idx="${cover.index}" onclick="openPdfViewer(this.dataset.url, this.dataset.title, Number(this.dataset.idx))" class="my-3 w-full h-44 bg-slate-950/80 rounded-xl overflow-hidden border border-slate-800/80 flex items-center justify-center p-2 relative group-hover:border-cyan-500/40 transition cursor-pointer">
                             ${galleryCountBadge}
-                            <img src="${safePrimaryUrlAttr}" alt="${escapeHtmlAttr(item.title)}" class="max-w-full max-h-full object-contain drop-shadow-lg transition transform group-hover:scale-105 ${isEsaurito ? 'opacity-75 grayscale-[30%]' : ''}">
+                            <img src="${safePrimaryUrlAttr}" alt="${escapeHtmlAttr(item.title)}" class="max-w-full max-h-full object-contain drop-shadow-lg transition transform group-hover:scale-105 ${isEsaurito ? 'opacity-75 grayscale-[30%]' : ''}" onerror="this.closest('[data-url]').outerHTML='<div class=\'my-3 w-full h-44 bg-slate-950 rounded-xl border border-rose-500/30 flex flex-col items-center justify-center text-xs text-rose-300 gap-1 p-3 text-center\'><i class=\'fa-solid fa-image-slash text-lg\'></i><span>Foto non trovata: ${safePrimaryUrlAttr}</span></div>';">
                             ${soldOutOverlay}
                         </div>
                         ${thumbsStripHtml}
                     `;
                 } else if (isVideo) {
                     previewHtml = `
-                        <div data-url="${safeAllUrlsAttr}" data-title="${safeTitleAttr}" onclick="openPdfViewer(this.dataset.url, this.dataset.title, 0)" class="my-3 w-full h-44 bg-slate-950/80 rounded-xl overflow-hidden border border-slate-800/80 flex items-center justify-center relative group-hover:border-cyan-500/40 transition cursor-pointer">
+                        <div data-url="${safeAllUrlsAttr}" data-title="${safeTitleAttr}" data-idx="${cover.index}" onclick="openPdfViewer(this.dataset.url, this.dataset.title, Number(this.dataset.idx))" class="my-3 w-full h-44 bg-slate-950/80 rounded-xl overflow-hidden border border-slate-800/80 flex items-center justify-center relative group-hover:border-cyan-500/40 transition cursor-pointer">
                             ${galleryCountBadge}
                             <video autoplay muted loop playsinline class="w-full h-full object-cover">
                                 <source src="${safePrimaryUrlAttr}" type="video/mp4">
