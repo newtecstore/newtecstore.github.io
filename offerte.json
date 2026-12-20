@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "19/12/2026",
+  "lastUpdated": "20/12/2026",
   "volantinoUrl": "pdf/volantino.pdf",
   "telefonia": [
     {
@@ -688,6 +688,18 @@
   ],
   "stampa3d": [
     {
+      "id": 1797784882140,
+      "active": true,
+      "brand": "Stampe 3D",
+      "title": "Supporto Dualsense PS5",
+      "price": "€ 24,99",
+      "badge": "Novità Mese",
+      "badgeColor": "bg-rose-500/20 text-rose-300 border-rose-500/40 font-bold",
+      "details": "Bellismo supporto pallone Champions per 2 Dualsense PS5 Vari colori",
+      "expiryDate": "",
+      "pdfUrl": "3d/ps5_champ_1.jpeg, 3d/ps5_champ_2.jpeg, 3d/ps5_champ_3.jpeg, 3d/ps5_champ_4.jpeg"
+    },
+    {
       "id": 1797702680065,
       "active": true,
       "brand": "Stampe 3D",
@@ -705,11 +717,11 @@
       "brand": "Stampe 3D",
       "title": "Statuina 3D JOKER",
       "price": "50€ /Promo lancio",
-      "badge": "In Arrivo",
-      "badgeColor": "bg-amber-500/25 text-amber-300 border-amber-500/50 font-extrabold uppercase tracking-wide",
+      "badge": "Novità Mese",
+      "badgeColor": "bg-rose-500/20 text-rose-300 border-rose-500/40 font-bold",
       "details": "direttamente da Gotham Altezza: ~30 cm (pronta per esposizione su scrivania o vetrina)",
       "expiryDate": "",
-      "pdfUrl": "3d/joker_c.jpeg"
+      "pdfUrl": "3d/joker_c.jpeg, 3d/joker_1.jpeg, 3d/joker_2.jpeg, 3d/joker_3.jpeg, 3d/joker_4.jpeg"
     },
     {
       "id": 1797620280326,
