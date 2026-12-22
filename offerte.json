@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "20/12/2026",
+  "lastUpdated": "22/12/2026",
   "volantinoUrl": "pdf/volantino.pdf",
   "telefonia": [
     {
@@ -705,11 +705,11 @@
       "brand": "Stampe 3D",
       "title": "Statuina 3D HARLEY QUINN",
       "price": "50€ /Promo lancio",
-      "badge": "In Arrivo",
-      "badgeColor": "bg-amber-500/25 text-amber-300 border-amber-500/50 font-extrabold uppercase tracking-wide",
+      "badge": "In Vigore",
+      "badgeColor": "bg-emerald-500/20 text-emerald-400 border-emerald-500/30",
       "details": "direttamente da Gotham Altezza: ~40 cm (pronta per esposizione su scrivania o vetrina)",
       "expiryDate": "",
-      "pdfUrl": "3d/harley_c.jpeg"
+      "pdfUrl": "3d/harley_c.jpeg, 3d/quinn_1.jpeg, 3d/quinn_2.jpeg, 3d/quinn_3.jpeg, 3d/quinn_4.jpeg, 3d/quinn_5.jpeg"
     },
     {
       "id": 1797620497678,
@@ -717,8 +717,8 @@
       "brand": "Stampe 3D",
       "title": "Statuina 3D JOKER",
       "price": "50€ /Promo lancio",
-      "badge": "Novità Mese",
-      "badgeColor": "bg-rose-500/20 text-rose-300 border-rose-500/40 font-bold",
+      "badge": "In Vigore",
+      "badgeColor": "bg-emerald-500/20 text-emerald-400 border-emerald-500/30",
       "details": "direttamente da Gotham Altezza: ~30 cm (pronta per esposizione su scrivania o vetrina)",
       "expiryDate": "",
       "pdfUrl": "3d/joker_c.jpeg, 3d/joker_1.jpeg, 3d/joker_2.jpeg, 3d/joker_3.jpeg, 3d/joker_4.jpeg"
