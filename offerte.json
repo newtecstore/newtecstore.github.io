@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "22/12/2026",
+  "lastUpdated": "28/12/2026",
   "volantinoUrl": "pdf/volantino.pdf",
   "telefonia": [
     {
@@ -406,7 +406,7 @@
       "active": true,
       "brand": "a2a",
       "title": "Esclusiva2a Gas",
-      "price": "0,89€/msc",
+      "price": "0,89€/smc",
       "badge": "In Vigore",
       "badgeColor": "bg-emerald-500/20 text-emerald-400 border-emerald-500/30",
       "details": "Offerta prezzo fisso/ Corrispettiv0 mensile €9,50",
@@ -579,7 +579,7 @@
       "price": "3€ /mese",
       "badge": "Zero Anticipo",
       "badgeColor": "bg-amber-500/20 text-amber-300 border-amber-500/40",
-      "details": "Redmi A7 Pro + Buds Play 6 senza antivipo!",
+      "details": "Redmi A7 Pro + Buds Play 6 senza anticipo!",
       "expiryDate": "2026-12-31",
       "pdfUrl": "pdf/device/tim_a7pro.jpeg"
     },
@@ -605,7 +605,7 @@
       "badgeColor": "bg-sky-500/20 text-sky-300 border-sky-500/40 font-bold",
       "details": "GTAVI + Controller Dual Sense Wireless",
       "expiryDate": "2026-12-31",
-      "pdfUrl": "pdf/devide/tim_gtavi.jpg"
+      "pdfUrl": "pdf/device/tim_gtavi.jpg"
     },
     {
       "id": 1794825178661,
@@ -727,7 +727,7 @@
       "id": 1797620280326,
       "active": true,
       "brand": "Stampe 3D",
-      "title": "Statuina 3D Freddie Mercury –(altezza 40cm) (Copia)",
+      "title": "Statuina 3D Freddie Mercury –(altezza 40cm)",
       "price": "50€ /Promo lancio",
       "badge": "Esaurito",
       "badgeColor": "bg-rose-600/25 text-rose-300 border-rose-500/50 font-extrabold uppercase tracking-wide",
