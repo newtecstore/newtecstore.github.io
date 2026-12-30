@@ -688,6 +688,18 @@
   ],
   "stampa3d": [
     {
+      "id": 1798654494259,
+      "active": true,
+      "brand": "Stampe 3D",
+      "title": "Statuina 3D Jason Duval – (altezza 40cm) (",
+      "price": "50€ /Promo lancio",
+      "badge": "In Arrivo",
+      "badgeColor": "bg-amber-500/25 text-amber-300 border-amber-500/50 font-extrabold uppercase tracking-wide",
+      "details": "direttamente dalle strade di Leonida a casa tua!!! Altezza: ~40 cm (pronta per esposizione su scrivania o vetrina)",
+      "expiryDate": "",
+      "pdfUrl": "3d/jason_c.jpeg"
+    },
+    {
       "id": 1798647124331,
       "active": true,
       "brand": "Stampe 3D",
