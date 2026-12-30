@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "28/12/2026",
+  "lastUpdated": "30/12/2026",
   "volantinoUrl": "pdf/volantino.pdf",
   "telefonia": [
     {
@@ -688,13 +688,25 @@
   ],
   "stampa3d": [
     {
+      "id": 1798647124331,
+      "active": true,
+      "brand": "Stampe 3D",
+      "title": "Statuina 3D Michael Jackson – (altezza 40cm)",
+      "price": "50€ /Promo lancio",
+      "badge": "In Vigore",
+      "badgeColor": "bg-emerald-500/20 text-emerald-400 border-emerald-500/30",
+      "details": "Altezza: ~40 cm (pronta per esposizione su scrivania o vetrina)",
+      "expiryDate": "",
+      "pdfUrl": "3d/jackson_c.jpeg, 3d/jackson_1.jpeg, 3d/jackson_2.jpeg, 3d/jackson_3.jpeg, 3d/jackson_4.jpeg, 3d/jackson_5.jpeg"
+    },
+    {
       "id": 1797784882140,
       "active": true,
       "brand": "Stampe 3D",
       "title": "Supporto Dualsense PS5",
-      "price": "€ 24,99",
-      "badge": "Novità Mese",
-      "badgeColor": "bg-rose-500/20 text-rose-300 border-rose-500/40 font-bold",
+      "price": "€ 19,90",
+      "badge": "In Vigore",
+      "badgeColor": "bg-emerald-500/20 text-emerald-400 border-emerald-500/30",
       "details": "Bellismo supporto pallone Champions per 2 Dualsense PS5 Vari colori",
       "expiryDate": "",
       "pdfUrl": "3d/ps5_champ_1.jpeg, 3d/ps5_champ_2.jpeg, 3d/ps5_champ_3.jpeg, 3d/ps5_champ_4.jpeg"
